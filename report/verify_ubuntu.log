@@ -1,3 +1,12 @@
+## Ubuntu 24.04 / Python 3.12.3 实跑记录（运行产物快照，不参与校验和）
+## 来源：从 GitHub 全新 clone（commit e9ba39a486e4657bf90e0476f1a1c8ce916d8023）后解压 dist/p2580.zip
+## 说明：本文件为真机运行输出转写，未做任何修改。
+
+## 1) sha256sum -c SHA256SUMS.txt
+tools/selfcheck.py: OK
+tools/verify.py: OK
+OK_COUNT=37
+
 ### verify
 [PASS] [AC1] V01 活跃分层 4 层名称与顺序逐字等于工单（实测 4 层） 实测 ['活跃', '一般', '沉睡', '流失风险']
 [PASS] [AC1] V02 每层显示企业数且等于期望字面量 实测 [28, 34, 23, 15] / 期望 [28, 34, 23, 15]
@@ -14,12 +23,16 @@
 [PASS] [AC2] V08b 判据有判别力：floor 取整与 half-up 至少 1 个节点不同 floor=[1000, 756, 737, 597] / half-up=[1000, 756, 737, 598]
 [PASS] [AC2] V09 每节点显示平均撮合天数且等于期望字面量 实测 ['0.0', '1.2', '2.4', '8.6'] / 期望 ['0.0', '1.2', '2.4', '8.6']
 [PASS] [AC2] V09b 天数文案逐节点写在页面上（防只存属性不显示） 逐节点均命中
-[PASS] [AC3] V10 4 个分层卡片全部带打开清单的钩子（实测 4/4） 实测 4
-[PASS] [AC3] V11 企业清单抽屉存在且标注该层（实测 活跃） 实测 '活跃'
-[PASS] [AC3] V11b 清单列出 8 家企业（实测 8 行） 实测 ['M-1001', 'M-1002', 'M-1003', 'M-1004', 'M-1005', 'M-1006', 'M-1007', 'M-1008']
-[PASS] [AC3] V12 每行含企业名 / 等级 / 负责员工 / 最近互动时间（各列非空） 合规行 8/8
-[PASS] [AC3] V12b 清单里企业名两两不同（防同一家重复充数） 去重后 8 家
-[PASS] [AC3] V13 每行可跳转会员 360 占位页，且占位页文件存在 跳转链接 8 条
+[PASS] [AC3] V10 4 个分层卡片全部带点击后打开清单的钩子（实测 4/4） 实测 4
+[PASS] [AC3] V11 四层各有一个企业清单抽屉（实测 4 个：活跃、一般、沉睡、流失风险） 实测 ['活跃', '一般', '沉睡', '流失风险']
+[PASS] [AC3] V11b 每个抽屉标注该层真实家数，且等于该层分层卡家数（28/34/23/15） 实测 [28, 34, 23, 15] / 期望 [28, 34, 23, 15]
+[PASS] [AC3] V11c 每个抽屉实际渲染行数等于 data-shown（每层 8 行，四层合计 32 行） 实测逐层 [8, 8, 8, 8] / 合计 32
+[PASS] [AC3] V11d 四层企业编号两两不相交（防四层共用同一份清单） 交集 无 / 并集 32 个
+[PASS] [AC3] V11e 四层企业名两两不相交（编号不同但同名也算共用） 交集 无 / 并集 32 家
+[PASS] [AC3] V11f 每个抽屉标题逐层等于「该层名 层企业清单」（防只写一个通用标题） 逐层命中 True
+[PASS] [AC3] V11g 切换函数按 data-tier 派发显隐（不是只改标题文字） 函数体 'var all=document.querySelectorAll(\'[data-drawer="1"]\');\nfor(var i=0;i<all.length;i++){all[i].hidden=(all[i].ge'
+[PASS] [AC3] V12 每行六列（企业名/等级/负责员工/最近互动时间）非空 行数 32
+[PASS] [AC3] V13 每行可跳转会员 360 占位页，且占位页文件存在 跳转链接 32 条 / 行 32
 [PASS] [AC3] V13b 占位页标注对接点与原路径 对接点命中 True
 [PASS] [AC3] V14 分层下钻与会员 360 占位页均已截图为画板 drill=True placeholder=True
 [PASS] [AC4] V15 样本不足 / 某模块无数据 / 报错 三帧文件均存在 缺帧 无
@@ -42,23 +55,42 @@
 [PASS] [范围] V28 内容服务端渲染（去掉 script 后仍能 grep 到分层家数） 命中 4/4：['28', '34', '23', '15']
 [PASS] [范围] V29 三条自洽恒等式（分层=员工=100；撮合成功=漏斗末节点；需求=漏斗首节点） 分层 100 / 员工 100 / 撮合 52 / 需求 156
 [PASS] [范围] V30 被校验和覆盖的文本文件一律纯 LF（无 CR，防 clone 后校验和 FAILED） 含 CR 的文件 无
+[PASS] [范围] V31 spec.json 的 mutations 与 pkg/matrix.py 的 MUT 逐条相同（防两份副本漂移） spec 15 条 / matrix 15 条 / 一致 True
+     （注入清单以 pkg/matrix.py 为唯一真源：12 条；它不进 spec.json，故无需比对）
 
-SUMMARY 43/43 PASS
+SUMMARY 48/48 PASS
 VERIFY_RC=0
+
 ### pytest
+tests/test_examples.py::test_case_matches_csv[S4] PASSED                 [ 77%]
+tests/test_examples.py::test_case_matches_csv[S5] PASSED                 [ 81%]
 tests/test_examples.py::test_case_matches_csv[S6] PASSED                 [ 86%]
 tests/test_examples.py::test_case_matches_csv[M1] PASSED                 [ 90%]
 tests/test_examples.py::test_case_matches_csv[M2] PASSED                 [ 95%]
 tests/test_examples.py::test_case_matches_csv[M3] PASSED                 [100%]
 
-============================== 22 passed in 0.28s ==============================
+============================== 22 passed in 0.24s ==============================
+
 ### pii
 scanned=45 hits=0
+
 ### gen rerun
-WROTE docs/metrics_expected.csv 2018 bytes
 WROTE docs/coverage.csv 185 bytes
 WROTE docs/metrics.md 6974 bytes
 examples=21 categories=5
-GEN_RC=0
 ### sums after gen
-37
+OK_AFTER_GEN=37
+0
+
+## 2) tools/inject.py
+[CAUGHT] I07 [AC4] 模块无数据帧把其余模块也清空（整页只剩该模块） -> 测试正确地变红了 SUMMARY 47/48 PASS
+[CAUGHT] I08 [AC4] 样本不足提示写死 5 家（与阈值 10 不符） -> 测试正确地变红了 SUMMARY 47/48 PASS
+[CAUGHT] I09 [范围] 员工排行撮合成功数与漏斗末节点脱钩 -> 测试正确地变红了 SUMMARY 46/48 PASS
+[CAUGHT] I10 [范围] 活动成效只渲染一类（其余丢失） -> 测试正确地变红了 SUMMARY 47/48 PASS
+交付树只读校验：OK 未改动
+INJECT PASS（抓到 12/12，未抓 0，注入失效 0）
+
+## 3) tools/mutate.py
+[ OK ] M14 环比方向符号恒为 ▲ -> 被抓到 ['SUMMARY 47/48 PASS']
+[ OK ] M15 切到本季度不换数据（仍是本月） -> 被抓到 ['SUMMARY 46/48 PASS']
+MUTATION PASS（15/15 被抓到）
