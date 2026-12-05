@@ -1,0 +1,97 @@
+# Windows 侧实跑记录（运行产物快照，不参与校验和）
+# 生成时间 2026-12-05 23:52:18
+# 平台 Windows-10-10.0.22631-SP0 / Python 3.11.7
+# 说明：本文件记录交付包的真实运行输出，未做任何修改。
+
+## 1) python tools/verify.py   (rc=0)
+[PASS] [AC1] V01 活跃分层 4 层名称与顺序逐字等于工单（实测 4 层） 实测 ['活跃', '一般', '沉睡', '流失风险']
+[PASS] [AC1] V02 每层显示企业数且等于期望字面量 实测 [28, 34, 23, 15] / 期望 [28, 34, 23, 15]
+[PASS] [AC1] V03 每层显示环比且等于期望字面量（含 0 与负数） 实测 [4, -2, 0, -2] / 期望 [4, -2, 0, -2]
+[PASS] [AC1] V03b 环比 = 本月 − 上月（逐层反算一致，不读引擎） 逐层 ['28-24=4', '34-36=-2', '23-23=0', '15-17=-2']
+[PASS] [AC1] V03c 页面环比方向符号逐层与该层差值的符号一一对应（▲正 / ▼负 / —零） 实测符号 ['▲', '▼', '—', '▼'] / 期望 ['▲', '▼', '—', '▼']
+[PASS] [AC1] V03d 页面环比家数与该层差值逐层相等（带正负号） 逐层 [(4, '▲ +4 家（上月 24 家'), (-2, '▼ -2 家（上月 36 家'), (0, '— +0 家（上月 23 家'), (-2, '▼ -2 家（上月 17 家')]
+[PASS] [AC1] V04 4 层各带判定阈值说明，且文案两两不同 实测 4 条 / 去重 4 条
+[PASS] [AC1] V04b 阈值说明含三项判定因子（互动次数 / 活动 / 登录） 首条 '互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次'
+[PASS] [AC1] V05 四层为互斥全集：合计 100 家、环比之和为 0 合计 100 家 / 环比和 0
+[PASS] [AC2] V06 漏斗 4 个节点名称与顺序逐字等于工单 实测 ['发起', '员工审核通过', '对方确认', '撮合成功']
+[PASS] [AC2] V07 每节点数量等于期望字面量且逐节点不增 实测 [156, 118, 87, 52] / 期望 [156, 118, 87, 52]
+[PASS] [AC2] V08 层间转化率逐节点等于整数 half-up 反算值 实测 [1000, 756, 737, 598] / 期望 [1000, 756, 737, 598]
+[PASS] [AC2] V08b 判据有判别力：floor 取整与 half-up 至少 1 个节点不同 floor=[1000, 756, 737, 597] / half-up=[1000, 756, 737, 598]
+[PASS] [AC2] V09 每节点显示平均撮合天数且等于期望字面量 实测 ['0.0', '1.2', '2.4', '8.6'] / 期望 ['0.0', '1.2', '2.4', '8.6']
+[PASS] [AC2] V09b 天数文案逐节点写在页面上（防只存属性不显示） 逐节点均命中
+[PASS] [AC3] V10 4 个分层卡片全部带打开清单的钩子（实测 4/4） 实测 4
+[PASS] [AC3] V11 企业清单抽屉存在且标注该层（实测 活跃） 实测 '活跃'
+[PASS] [AC3] V11b 清单列出 8 家企业（实测 8 行） 实测 ['M-1001', 'M-1002', 'M-1003', 'M-1004', 'M-1005', 'M-1006', 'M-1007', 'M-1008']
+[PASS] [AC3] V12 每行含企业名 / 等级 / 负责员工 / 最近互动时间（各列非空） 合规行 8/8
+[PASS] [AC3] V12b 清单里企业名两两不同（防同一家重复充数） 去重后 8 家
+[PASS] [AC3] V13 每行可跳转会员 360 占位页，且占位页文件存在 跳转链接 8 条
+[PASS] [AC3] V13b 占位页标注对接点与原路径 对接点命中 True
+[PASS] [AC3] V14 分层下钻与会员 360 占位页均已截图为画板 drill=True placeholder=True
+[PASS] [AC4] V15 样本不足 / 某模块无数据 / 报错 三帧文件均存在 缺帧 无
+[PASS] [AC4] V16 三帧各含专属文案（样本不足 / 本模块暂无数据 / 加载失败） 实测 {'small': True, 'nomodule': True, 'error': True}
+[PASS] [AC4] V16c 真实小样本站点（示例站点乙，流失风险 3 家 < 10）必须渲染样本不足提示，且文案字面量为「样本不足 10 家」 实测 '样本不足 10 家，环比仅供参考（阈值：任一分层少于 10 家即提示）。'
+[PASS] [AC4] V16b 样本不足帧带专属 data-state 与阈值文案字面量「样本不足 10 家」 data-state=True / 阈值文案=True
+[PASS] [AC4] V17 反向对照：某模块无数据帧里其余模块必须照常渲染（防整页空白充数） 该帧分层卡 4 个 / 漏斗节点 4 个 / 模块空态 1 个
+[PASS] [AC4] V17b 三帧正文两两不相同（防用同一帧充三种状态） 三帧去重后 3 份
+[PASS] [AC4] V18 三种状态均已截图为画板 small=True nomodule=True error=True
+[PASS] [范围] V19 活动成效按类型拆分 4 类，且签到率与覆盖率等于期望字面量 实测 [('沙龙', '82.5%'), ('培训', '88.1%'), ('路演', '79.7%'), ('私董会', '87.5%')]
+[PASS] [范围] V20 对接需求类型分布 5 项齐（融资/采购/合作/人才/场地） 实测 [('融资', '42'), ('采购', '38'), ('合作', '31'), ('人才', '26'), ('场地', '19')]
+[PASS] [范围] V21 员工服务排行 6 人，三列数值等于期望字面量 实测 [('示例员工甲', '14'), ('示例员工乙', '12'), ('示例员工丙', '10'), ('示例员工丁', '8'), ('示例员工戊', '5'), ('示例员工己', '3')]
+[PASS] [范围] V22 小程序使用三项齐（周活跃用户 / 认证用户占比 / 发布动态数） 实测 [('周活跃用户', '412 人'), ('认证用户占比', '78.0%'), ('发布动态数', '63 条')]
+[PASS] [范围] V22b 认证用户占比 = 78 家 ÷ 100 家 = 78.0%（按会员总数算） 实测 ('认证用户占比', '78.0%')
+[PASS] [范围] V23 时间筛选三档 + 站点筛选三档 时间 ['本月', '本季度', '自定义'] / 站点 ['全部站点', '示例站点甲', '示例站点乙']
+[PASS] [范围] V24 切到本季度后分层数量与环比同步变化（不是同一份数据） 实测 [('活跃', 34, 4), ('一般', 33, -1), ('沉睡', 21, -1), ('流失风险', 12, -2)]
+[PASS] [范围] V25 切到本季度后漏斗数量与转化率同步重算 实测 [(402, 1000), (305, 759), (224, 734), (134, 598)]
+[PASS] [范围] V26 悬浮显示指标口径，分层与漏斗共 8 条且互不相同 实测 8 条 / 去重 8 条
+[PASS] [范围] V27 零外链（单文件离线可用） 外链命中 0
+[PASS] [范围] V28 内容服务端渲染（去掉 script 后仍能 grep 到分层家数） 命中 4/4：['28', '34', '23', '15']
+[PASS] [范围] V29 三条自洽恒等式（分层=员工=100；撮合成功=漏斗末节点；需求=漏斗首节点） 分层 100 / 员工 100 / 撮合 52 / 需求 156
+[PASS] [范围] V30 被校验和覆盖的文本文件一律纯 LF（无 CR，防 clone 后校验和 FAILED） 含 CR 的文件 无
+
+SUMMARY 43/43 PASS
+
+## 2) python -m pytest tests -v   (rc=0)
+============================= test session starts =============================
+collecting ... collected 22 items
+
+tests\test_examples.py::test_row_count PASSED                            [  4%]
+tests\test_examples.py::test_case_matches_csv[T1] PASSED                 [  9%]
+tests\test_examples.py::test_case_matches_csv[T2] PASSED                 [ 13%]
+tests\test_examples.py::test_case_matches_csv[T3] PASSED                 [ 18%]
+tests\test_examples.py::test_case_matches_csv[T4] PASSED                 [ 22%]
+tests\test_examples.py::test_case_matches_csv[F1] PASSED                 [ 27%]
+tests\test_examples.py::test_case_matches_csv[F2] PASSED                 [ 31%]
+tests\test_examples.py::test_case_matches_csv[F3] PASSED                 [ 36%]
+tests\test_examples.py::test_case_matches_csv[F4] PASSED                 [ 40%]
+tests\test_examples.py::test_case_matches_csv[A1] PASSED                 [ 45%]
+tests\test_examples.py::test_case_matches_csv[A2] PASSED                 [ 50%]
+tests\test_examples.py::test_case_matches_csv[A3] PASSED                 [ 54%]
+tests\test_examples.py::test_case_matches_csv[A4] PASSED                 [ 59%]
+tests\test_examples.py::test_case_matches_csv[S1] PASSED                 [ 63%]
+tests\test_examples.py::test_case_matches_csv[S2] PASSED                 [ 68%]
+tests\test_examples.py::test_case_matches_csv[S3] PASSED                 [ 72%]
+tests\test_examples.py::test_case_matches_csv[S4] PASSED                 [ 77%]
+tests\test_examples.py::test_case_matches_csv[S5] PASSED                 [ 81%]
+tests\test_examples.py::test_case_matches_csv[S6] PASSED                 [ 86%]
+tests\test_examples.py::test_case_matches_csv[M1] PASSED                 [ 90%]
+tests\test_examples.py::test_case_matches_csv[M2] PASSED                 [ 95%]
+tests\test_examples.py::test_case_matches_csv[M3] PASSED                 [100%]
+
+============================= 22 passed in 0.64s ==============================
+
+## 3) python tools/pii_scan.py   (rc=0)
+scanned=47 hits=0
+
+## 4) 交付 zip
+p2580.zip  bytes=1127929  sha256=a2a8f849aa641255cdaa57deb96bbec7b72aa822f4ab5887a020e894498e331c
+
+## 5) python tools/selfcheck.py   (完整管线)
+[ OK ] tools/gen.py             examples=21 categories=5
+[ OK ] tools/verify.py          SUMMARY 43/43 PASS
+[ OK ] -m pytest tests -q       ......................                                                   [100%]
+[ OK ] tools/inject.py          INJECT PASS（抓到 10/10，未抓 0，注入失效 0）
+[ OK ] tools/mutate.py          MUTATION PASS（15/15 被抓到）
+[ OK ] tools/build_docs.py      verify_rc=0 verify_lines=43 pii scanned=47 hits=0 (recheck 47/0)
+[ OK ] tools/make_zip.py        FILES 48  SHA256SUMS 37  ZIP 1127929 bytes  sha256 a2a8f849aa641255cdaa57deb96bbec7b72aa822f4ab5887a020e894498e331c
+[ OK ] 解压后校验和 37 条，不一致 0 条
+[ OK ] 全新目录重跑 gen 后校验和 37 条，不一致 0 条（无）

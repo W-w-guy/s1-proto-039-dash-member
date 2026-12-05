@@ -74,7 +74,7 @@ def readme(spec, n_verify):
     L += ["| `tools/verify.py` | AC 断言器（%d 条，非零退出可接 CI） |" % n_verify,
           "| `tools/mutate.py` | 变异测试（%d 处） |" % len(spec["mutations"]),
           "| `tools/pii_scan.py` | PII 扫描（手机 / 邮箱 / 身份证 / 银行卡） |",
-          "| `report/` | 本次双平台实跑日志（打包时快照，不参与校验和） |", "",
+          "| `report/` | 本次双平台实跑日志（仓库内提供，不随 zip 分发、不参与校验和） |", "",
           "## 口径说明", ""]
     L += ["- " + x for x in spec["rules"]]
     L += [""]

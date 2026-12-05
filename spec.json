@@ -1,233 +1,221 @@
 {
- "pid": 2580,
- "code": "S1-PROTO-039",
- "title": "管理驾驶舱「会员与对接」分页原型：活跃分层、活动成效与对接漏斗（全部虚构）",
- "engine_rel": "pkg/engine.py",
- "render_rel": "pkg/render.py",
- "extras": "extras",
- "csv": "metrics_expected.csv",
- "coverage_csv": "coverage.csv",
- "md": "metrics.md",
- "id_col": "case_id",
- "cols": [
-  "case_id",
-  "scope",
-  "item",
-  "count",
-  "ratio_pct",
-  "days",
-  "note"
- ],
- "scale": "6 个模块共 21 项指标 / 活跃分层 4 层 × 4 列 / 漏斗 4 节点 × 3 列 / 活动 4 类 × 4 列 / 员工 6 人 × 3 列 / 10 帧画板截图（含 3 种状态帧、下钻、占位页与筛选切换）",
- "intro": "本包为「管理驾驶舱 · 会员与对接分页」交付物：单文件 HTML（零外链、断网可开、内容服务端渲染）+ 10 帧真实浏览器截图（主视图、本季度与自定义区间、站点切换、分层下钻清单、会员 360 占位页、样本不足/某模块无数据/报错/加载中）+ 交互说明 + 验收判据表。转换率与占比用整数 half-up 到 0.1%（不碰 float）。全部数据为**虚构**。",
- "coverage_title": "5 类指标模块覆盖对照表",
- "nondeterministic_note": "分层家数、漏斗数量、活动报名与签到、员工排行、小程序指标均为手写固定常量；比例用整数运算（不依赖浮点）；本包不读系统日期，筛选区间为固定字面量；同一脚本在任何机器重跑产出字节级一致（已在 Windows 与 Ubuntu 两侧核对 sha256）",
- "fiction": "企业名（蓝湾示例文创等）、会员编号、员工姓名与全部数值均为虚构；不出现客户名称；无真实个人信息或企业信息。",
- "rules": [
-  "活跃分层 4 层：活跃 / 一般 / 沉睡 / 流失风险，按近 30 天互动次数、活动参与场次、小程序登录次数三项综合判定",
-  "四层为互斥全集：家数合计 100 家，环比之和为 0",
-  "层间转化率 = 本节点数量 ÷ 上一节点数量，保留 1 位小数（整数 half-up，不用 float、不用 round()）",
-  "首节点「发起」以自身为分母，恒 100.0%",
-  "平均撮合天数 = 从发起到达到该节点的自然日数均值",
-  "样本少于 10 家时提示「样本不足 10 家，环比仅供参考」",
-  "三条自洽恒等式：分层家数合计 = 员工负责会员合计 = 100；员工撮合成功合计 = 漏斗末节点 52；需求类型合计 = 漏斗首节点 156",
-  "某模块无数据时只让该模块显示空态，其余模块照常渲染（不是整页空白）"
- ],
- "mutations": [
-  [
-   "M1 活跃分层少一层（删掉「沉睡」）",
-   "pkg/engine.py",
-   "    (\"沉睡\", 23, 23, \"互动 1~2 次 且 活动 0 场 且 登录 1~3 次\"),\n",
-   ""
+  "pid": 2580,
+  "code": "S1-PROTO-039",
+  "title": "管理驾驶舱「会员与对接」分页原型：活跃分层、活动成效与对接漏斗（全部虚构）",
+  "engine_rel": "pkg/engine.py",
+  "render_rel": "pkg/render.py",
+  "extras": "extras",
+  "csv": "metrics_expected.csv",
+  "coverage_csv": "coverage.csv",
+  "md": "metrics.md",
+  "id_col": "case_id",
+  "cols": [
+    "case_id",
+    "scope",
+    "item",
+    "count",
+    "ratio_pct",
+    "days",
+    "note"
   ],
-  [
-   "M2 活跃层家数改值（28 → 27，环比随之错）",
-   "pkg/engine.py",
-   "    (\"活跃\", 28, 24, ",
-   "    (\"活跃\", 27, 24, "
+  "scale": "6 个模块共 21 项指标 / 活跃分层 4 层 × 4 列 / 漏斗 4 节点 × 3 列 / 活动 4 类 × 4 列 / 员工 6 人 × 3 列 / 10 帧画板截图（含 3 种状态帧、下钻、占位页与筛选切换）",
+  "intro": "本包为「管理驾驶舱 · 会员与对接分页」交付物：单文件 HTML（零外链、断网可开、内容服务端渲染）+ 10 帧真实浏览器截图（主视图、本季度与自定义区间、站点切换、分层下钻清单、会员 360 占位页、样本不足/某模块无数据/报错/加载中）+ 交互说明 + 验收判据表。转换率与占比用整数 half-up 到 0.1%（不碰 float）。全部数据为**虚构**。",
+  "coverage_title": "5 类指标模块覆盖对照表",
+  "nondeterministic_note": "分层家数、漏斗数量、活动报名与签到、员工排行、小程序指标均为手写固定常量；比例用整数运算（不依赖浮点）；本包不读系统日期，筛选区间为固定字面量；同一脚本在任何机器重跑产出字节级一致（已在 Windows 与 Ubuntu 两侧核对 sha256）",
+  "fiction": "企业名（蓝湾示例文创等）、会员编号、员工姓名与全部数值均为虚构；不出现客户名称；无真实个人信息或企业信息。",
+  "rules": [
+    "活跃分层 4 层：活跃 / 一般 / 沉睡 / 流失风险，按近 30 天互动次数、活动参与场次、小程序登录次数三项综合判定",
+    "四层为互斥全集：家数合计 100 家，环比之和为 0",
+    "层间转化率 = 本节点数量 ÷ 上一节点数量，保留 1 位小数（整数 half-up，不用 float、不用 round()）",
+    "首节点「发起」以自身为分母，恒 100.0%",
+    "平均撮合天数 = 从发起到达到该节点的自然日数均值",
+    "样本少于 10 家时提示「样本不足 10 家，环比仅供参考」",
+    "三条自洽恒等式：分层家数合计 = 员工负责会员合计 = 100；员工撮合成功合计 = 漏斗末节点 52；需求类型合计 = 漏斗首节点 156",
+    "某模块无数据时只让该模块显示空态，其余模块照常渲染（不是整页空白）"
   ],
-  [
-   "M3 转化率改成向下取整（去掉 half-up）",
-   "pkg/engine.py",
-   "    return (int(cur) * 1000 + int(prev) // 2) // int(prev)",
-   "    return (int(cur) * 1000) // int(prev)"
+  "mutations": [
+    [
+      "M1 活跃分层少一层（删掉「沉睡」）",
+      "pkg/engine.py",
+      "    (\"沉睡\", 23, 23, \"互动 1~2 次 且 活动 0 场 且 登录 1~3 次\"),\n",
+      ""
+    ],
+    [
+      "M2 活跃层家数改值（28 → 27，环比随之错）",
+      "pkg/engine.py",
+      "    (\"活跃\", 28, 24, ",
+      "    (\"活跃\", 27, 24, "
+    ],
+    [
+      "M3 转化率改成向下取整（去掉 half-up）",
+      "pkg/engine.py",
+      "    return (int(cur) * 1000 + int(prev) // 2) // int(prev)",
+      "    return (int(cur) * 1000) // int(prev)"
+    ],
+    [
+      "M4 漏斗节点改名（员工审核通过 → 审核通过）",
+      "pkg/engine.py",
+      "    (\"员工审核通过\", 118, 12, ",
+      "    (\"审核通过\", 118, 12, "
+    ],
+    [
+      "M5 平均撮合天数改值（对方确认 2.4 → 1.4）",
+      "pkg/engine.py",
+      "    (\"对方确认\", 87, 24, ",
+      "    (\"对方确认\", 87, 14, "
+    ],
+    [
+      "M6 需求类型少一项（删「场地」）",
+      "pkg/engine.py",
+      "(\"合作\", 31), (\"人才\", 26), (\"场地\", 19)]",
+      "(\"合作\", 31), (\"人才\", 26)]"
+    ],
+    [
+      "M7 活动签到率分母用签到数本身（恒 100.0%）",
+      "pkg/engine.py",
+      "    return [(n, s, reg, chk, fmt_dp1(pct_dp1(chk, reg)), fmt_dp1(cov * 10))",
+      "    return [(n, s, reg, chk, fmt_dp1(1000), fmt_dp1(cov * 10))"
+    ],
+    [
+      "M8 员工排行少一人",
+      "pkg/engine.py",
+      "    (\"示例员工己\", 17, 48, 3),\n",
+      ""
+    ],
+    [
+      "M9 分层卡片不再带打开清单的钩子",
+      "pkg/page.py",
+      "data-idx=\"%d\" onclick=\"openDrill(\\'%s\\')\">",
+      "data-idx=\"%d\">"
+    ],
+    [
+      "M10 清单行不再可跳转会员 360 占位页",
+      "pkg/page.py",
+      "<a class=\"link\" href=\"f_placeholder.html\" '",
+      "<a class=\"link\" href=\"#\" '"
+    ],
+    [
+      "M11 样本不足阈值 10 → 1",
+      "pkg/engine.py",
+      "SMALL_SAMPLE = 10          # 样本不足阈值（家，虚构）",
+      "SMALL_SAMPLE = 1           # 样本不足阈值（家，虚构）"
+    ],
+    [
+      "M12 模块无数据帧改成整页空白（不留其余模块）",
+      "pkg/page.py",
+      "    if name == \"nomodule\":\n        return H.page(T, CSS, _body(empty_mini=True), \"{}\", _script())",
+      "    if name == \"nomodule\":\n        return H.page(T, CSS, _state(\"error\"), \"{}\", _script())"
+    ],
+    [
+      "M13 悬浮口径说明被去掉",
+      "pkg/page.py",
+      "                    max(2, n * 100 // top), _q(E.FUNNEL[i][3])))",
+      "                    max(2, n * 100 // top), \"\"))"
+    ],
+    [
+      "M14 环比方向符号恒为 ▲",
+      "pkg/page.py",
+      "        arrow = \"▲\" if diff > 0 else (\"▼\" if diff < 0 else \"—\")",
+      "        arrow = \"▲\""
+    ],
+    [
+      "M15 切到本季度不换数据（仍是本月）",
+      "pkg/page.py",
+      "    elif rng == \"本季度\":",
+      "    elif rng == \"本季度-已停用\":"
+    ]
   ],
-  [
-   "M4 漏斗节点改名（员工审核通过 → 审核通过）",
-   "pkg/engine.py",
-   "    (\"员工审核通过\", 118, 12, ",
-   "    (\"审核通过\", 118, 12, "
+  "deliverables": [
+    [
+      "docs/index.html",
+      "会员与对接分页主视图（单文件 HTML，零外链）"
+    ],
+    [
+      "docs/shots/",
+      "10 帧真实浏览器截图"
+    ],
+    [
+      "docs/INTERACTION.md",
+      "5 个交互点 + 分层阈值与漏斗口径"
+    ],
+    [
+      "docs/VERIFICATION_MATRIX.md",
+      "验收判据表 + 10 处注入清单 + 15 处变异清单 + 不通过处置"
+    ],
+    [
+      "docs/metrics_expected.csv",
+      "21 项指标期望值"
+    ],
+    [
+      "docs/metrics.md",
+      "逐模块说明 + 三条自洽恒等式"
+    ],
+    [
+      "docs/coverage.csv",
+      "5 类指标模块覆盖对照"
+    ],
+    [
+      "tools/inject.py",
+      "缺陷注入器（10 处，临时副本，交付树只读）"
+    ],
+    [
+      "tests/",
+      "pytest 用例"
+    ]
   ],
-  [
-   "M5 平均撮合天数改值（对方确认 2.4 → 1.4）",
-   "pkg/engine.py",
-   "    (\"对方确认\", 87, 24, ",
-   "    (\"对方确认\", 87, 14, "
+  "deps": [
+    "Python 3.11+（仅标准库；无第三方依赖）",
+    "重新生成截图需要本机有 Chromium/Edge（Windows 自带 Edge 即可）；无浏览器时截图步骤明确报 UNAVAILABLE，不会用绘图冒充"
   ],
-  [
-   "M6 需求类型少一项（删「场地」）",
-   "pkg/engine.py",
-   "(\"合作\", 31), (\"人才\", 26), (\"场地\", 19)]",
-   "(\"合作\", 31), (\"人才\", 26)]"
+  "gates": [
+    "严格模式：CLAWHUNT_REQUIRE_BROWSER=1 python tools/verify.py 缺截图即判 FAIL（交付方自验用）",
+    "买家模式：python tools/verify.py 缺截图记 FAIL（截图是本单 AC3/AC4 的证据）",
+    "变异测试：python tools/mutate.py 自动设 AGENT_SKIP_SHOTS=1 并摘掉 REQUIRE_BROWSER，避免两者互毒化"
   ],
-  [
-   "M7 活动签到率分母用签到数本身（恒 100.0%）",
-   "pkg/engine.py",
-   "    return [(n, s, reg, chk, fmt_dp1(pct_dp1(chk, reg)), fmt_dp1(cov * 10))",
-   "    return [(n, s, reg, chk, fmt_dp1(1000), fmt_dp1(cov * 10))"
-  ],
-  [
-   "M8 员工排行少一人",
-   "pkg/engine.py",
-   "    (\"示例员工己\", 17, 48, 3),\n",
-   ""
-  ],
-  [
-   "M9 分层卡片不再带打开清单的钩子",
-   "pkg/page.py",
-   "data-idx=\"%d\" onclick=\"openDrill(\\'%s\\')\">",
-   "data-idx=\"%d\">"
-  ],
-  [
-   "M10 清单行不再可跳转会员 360 占位页",
-   "pkg/page.py",
-   "<a class=\"link\" href=\"f_placeholder.html\" '",
-   "<a class=\"link\" href=\"#\" '"
-  ],
-  [
-   "M11 样本不足阈值 10 → 1",
-   "pkg/engine.py",
-   "SMALL_SAMPLE = 10          # 样本不足阈值（家，虚构）",
-   "SMALL_SAMPLE = 1           # 样本不足阈值（家，虚构）"
-  ],
-  [
-   "M12 模块无数据帧改成整页空白（不留其余模块）",
-   "pkg/page.py",
-   "    if name == \"nomodule\":\n        return H.page(T, CSS, _body(empty_mini=True), \"{}\", _script())",
-   "    if name == \"nomodule\":\n        return H.page(T, CSS, _state(\"error\"), \"{}\", _script())"
-  ],
-  [
-   "M13 悬浮口径说明被去掉",
-   "pkg/page.py",
-   "                    max(2, n * 100 // top), _q(E.FUNNEL[i][3])))",
-   "                    max(2, n * 100 // top), \"\"))"
-  ],
-  [
-   "M14 环比方向符号恒为 ▲",
-   "pkg/page.py",
-   "        arrow = \"▲\" if diff > 0 else (\"▼\" if diff < 0 else \"—\")",
-   "        arrow = \"▲\""
-  ],
-  [
-   "M15 切到本季度不换数据（仍是本月）",
-   "pkg/page.py",
-   "    elif rng == \"本季度\":",
-   "    elif rng == \"本季度-已停用\":"
+  "acs": [
+    [
+      "AC1",
+      "活跃分层 4 层齐全，每层显示企业数与环比，口径说明含判定阈值",
+      "从 f_main.html 切出 4 个 data-tier 容器的 data-count / data-prev / data-diff：①层名与顺序逐字等于工单；②家数与环比逐层等于写死的字面量期望（环比含负数）；③逐层反算「本月 − 上月 = 环比」；④页面环比文案带方向符号与家数；⑤4 层阈值文案两两不同且含三项判定因子；⑥四层互斥：合计 100 家、环比之和 0。",
+      "python tools/verify.py（看 V01~V05）",
+      [
+        "[PASS] [AC1] ",
+        "[FAIL] [AC1] ",
+        "[SKIP] [AC1] "
+      ]
+    ],
+    [
+      "AC2",
+      "资源对接漏斗 4 个节点显示数量、转化率与平均撮合天数",
+      "取 f_main.html 的 4 个 data-node 容器的 data-count / data-conv / data-days：①节点名与顺序逐字等于工单；②数量逐节点等于字面量且不增；③转化率逐节点等于整数 half-up 反算值，另加「floor 取整必须至少 1 个节点不同」证明判据有判别力；④平均撮合天数逐节点等于字面量，且文案真的渲染在页面上（防只写属性不显示）。",
+      "python tools/verify.py（看 V06~V09b）",
+      [
+        "[PASS] [AC2] ",
+        "[FAIL] [AC2] ",
+        "[SKIP] [AC2] "
+      ]
+    ],
+    [
+      "AC3",
+      "点击任一分层可打开企业清单并跳转会员 360 占位页（附录屏）",
+      "①4 张分层卡片是否都带打开清单的钩子；②抽屉是否标注该层、是否列出 8 家；③每行六列（企业名/等级/负责员工/最近互动时间）是否非空；④8 家企业名是否两两不同；⑤每行是否链到存在的占位页、占位页是否标注对接点 /members/:id；⑥下钻与占位页是否各有一帧截图。",
+      "python tools/verify.py（看 V10~V14）",
+      [
+        "[PASS] [AC3] ",
+        "[FAIL] [AC3] ",
+        "[SKIP] [AC3] "
+      ]
+    ],
+    [
+      "AC4",
+      "样本不足提示、某模块无数据、报错 3 种状态各有一帧画板",
+      "逐帧取 small / nomodule / error：①三帧文件均存在；②各含专属文案；③样本不足帧带专属 data-state 与字面量「样本不足 10 家」；④反向对照——某模块无数据帧里其余模块必须照常渲染（该帧分层卡 4 张、漏斗节点 4 个），防整页空白充数；⑤三帧正文两两不同；⑥三张 PNG 均存在。",
+      "python tools/verify.py（看 V15~V18）",
+      [
+        "[PASS] [AC4] ",
+        "[FAIL] [AC4] ",
+        "[SKIP] [AC4] "
+      ]
+    ]
   ]
- ],
- "deliverables": [
-  [
-   "docs/index.html",
-   "会员与对接分页主视图（单文件 HTML，零外链）"
-  ],
-  [
-   "docs/shots/",
-   "10 帧真实浏览器截图"
-  ],
-  [
-   "docs/INTERACTION.md",
-   "5 个交互点 + 分层阈值与漏斗口径"
-  ],
-  [
-   "docs/VERIFICATION_MATRIX.md",
-   "验收判据表 + 10 处注入清单 + 15 处变异清单 + 不通过处置"
-  ],
-  [
-   "docs/metrics_expected.csv",
-   "21 项指标期望值"
-  ],
-  [
-   "docs/metrics.md",
-   "逐模块说明 + 三条自洽恒等式"
-  ],
-  [
-   "docs/coverage.csv",
-   "5 类指标模块覆盖对照"
-  ],
-  [
-   "pkg/engine.py",
-   "业务规则与虚构数据（唯一真源）"
-  ],
-  [
-   "tools/verify.py",
-   "AC 断言器（非零退出可接 CI）"
-  ],
-  [
-   "tools/mutate.py",
-   "变异测试（15 处）"
-  ],
-  [
-   "tools/inject.py",
-   "缺陷注入器（10 处，临时副本，交付树只读）"
-  ],
-  [
-   "tests/",
-   "pytest 用例"
-  ]
- ],
- "deps": [
-  "Python 3.11+（仅标准库；无第三方依赖）",
-  "重新生成截图需要本机有 Chromium/Edge（Windows 自带 Edge 即可）；无浏览器时截图步骤明确报 UNAVAILABLE，不会用绘图冒充"
- ],
- "gates": [
-  "严格模式：CLAWHUNT_REQUIRE_BROWSER=1 python tools/verify.py 缺截图即判 FAIL（交付方自验用）",
-  "买家模式：python tools/verify.py 缺截图记 FAIL（截图是本单 AC3/AC4 的证据）",
-  "变异测试：python tools/mutate.py 自动设 AGENT_SKIP_SHOTS=1 并摘掉 REQUIRE_BROWSER，避免两者互毒化"
- ],
- "acs": [
-  [
-   "AC1",
-   "活跃分层 4 层齐全，每层显示企业数与环比，口径说明含判定阈值",
-   "从 f_main.html 切出 4 个 data-tier 容器的 data-count / data-prev / data-diff：①层名与顺序逐字等于工单；②家数与环比逐层等于写死的字面量期望（环比含负数）；③逐层反算「本月 − 上月 = 环比」；④页面环比文案带方向符号与家数；⑤4 层阈值文案两两不同且含三项判定因子；⑥四层互斥：合计 100 家、环比之和 0。",
-   "python tools/verify.py（看 V01~V05）",
-   [
-    "[PASS] [AC1] ",
-    "[FAIL] [AC1] ",
-    "[SKIP] [AC1] "
-   ]
-  ],
-  [
-   "AC2",
-   "资源对接漏斗 4 个节点显示数量、转化率与平均撮合天数",
-   "取 f_main.html 的 4 个 data-node 容器的 data-count / data-conv / data-days：①节点名与顺序逐字等于工单；②数量逐节点等于字面量且不增；③转化率逐节点等于整数 half-up 反算值，另加「floor 取整必须至少 1 个节点不同」证明判据有判别力；④平均撮合天数逐节点等于字面量，且文案真的渲染在页面上（防只写属性不显示）。",
-   "python tools/verify.py（看 V06~V09b）",
-   [
-    "[PASS] [AC2] ",
-    "[FAIL] [AC2] ",
-    "[SKIP] [AC2] "
-   ]
-  ],
-  [
-   "AC3",
-   "点击任一分层可打开企业清单并跳转会员 360 占位页（附录屏）",
-   "①4 张分层卡片是否都带打开清单的钩子；②抽屉是否标注该层、是否列出 8 家；③每行六列（企业名/等级/负责员工/最近互动时间）是否非空；④8 家企业名是否两两不同；⑤每行是否链到存在的占位页、占位页是否标注对接点 /members/:id；⑥下钻与占位页是否各有一帧截图。",
-   "python tools/verify.py（看 V10~V14）",
-   [
-    "[PASS] [AC3] ",
-    "[FAIL] [AC3] ",
-    "[SKIP] [AC3] "
-   ]
-  ],
-  [
-   "AC4",
-   "样本不足提示、某模块无数据、报错 3 种状态各有一帧画板",
-   "逐帧取 small / nomodule / error：①三帧文件均存在；②各含专属文案；③样本不足帧带专属 data-state 与字面量「样本不足 10 家」；④反向对照——某模块无数据帧里其余模块必须照常渲染（该帧分层卡 4 张、漏斗节点 4 个），防整页空白充数；⑤三帧正文两两不同；⑥三张 PNG 均存在。",
-   "python tools/verify.py（看 V15~V18）",
-   [
-    "[PASS] [AC4] ",
-    "[FAIL] [AC4] ",
-    "[SKIP] [AC4] "
-   ]
-  ]
- ]
 }

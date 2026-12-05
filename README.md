@@ -31,15 +31,12 @@ python tools/make_zip.py        # 打包 + SHA256SUMS
 | `docs/metrics_expected.csv` | 21 项指标期望值 |
 | `docs/metrics.md` | 逐模块说明 + 三条自洽恒等式 |
 | `docs/coverage.csv` | 5 类指标模块覆盖对照 |
-| `pkg/engine.py` | 业务规则与虚构数据（唯一真源） |
-| `tools/verify.py` | AC 断言器（非零退出可接 CI） |
-| `tools/mutate.py` | 变异测试（15 处） |
 | `tools/inject.py` | 缺陷注入器（10 处，临时副本，交付树只读） |
 | `tests/` | pytest 用例 |
 | `tools/verify.py` | AC 断言器（43 条，非零退出可接 CI） |
 | `tools/mutate.py` | 变异测试（15 处） |
 | `tools/pii_scan.py` | PII 扫描（手机 / 邮箱 / 身份证 / 银行卡） |
-| `report/` | 本次双平台实跑日志（打包时快照，不参与校验和） |
+| `report/` | 本次双平台实跑日志（仓库内提供，不随 zip 分发、不参与校验和） |
 
 ## 口径说明
 
