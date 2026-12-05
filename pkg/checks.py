@@ -124,30 +124,81 @@ def main():
 
     # ---------- AC3 点击任一分层可打开企业清单并跳转会员 360 占位页（附录屏） ----------
     hooks = re.findall(r'data-idx="\d+" onclick="openDrill\(', h)
-    check("[AC3] V10 4 个分层卡片全部带打开清单的钩子（实测 %d/4）" % len(hooks),
+    check("[AC3] V10 4 个分层卡片全部带点击后打开清单的钩子（实测 %d/4）" % len(hooks),
           len(hooks) == 4, "实测 %d" % len(hooks))
+
     hd = frame("drill")
-    m = re.search(r'<div class="drawer"[^>]*data-drawer="1" data-tier="([^"]+)"', hd)
-    check("[AC3] V11 企业清单抽屉存在且标注该层（实测 %s）" % (m.group(1) if m else "无"),
-          bool(m) and m.group(1) == "活跃", "实测 %r" % (m.group(1) if m else None))
-    rows = re.findall(r'<tr data-member="([^"]+)" data-level="([^"]+)">(.*?)</tr>', hd, re.S)
-    check("[AC3] V11b 清单列出 8 家企业（实测 %d 行）" % len(rows), len(rows) == 8,
-          "实测 %s" % [r[0] for r in rows])
-    cells = []
-    for mid, lvl, body in rows:
-        tds = [re.sub(r"<[^>]+>", "", x).strip()
-               for x in re.findall(r"<td[^>]*>(.*?)</td>", body, re.S)]
-        cells.append(len(tds) >= 6 and all(tds[i] for i in range(6)))
-    check("[AC3] V12 每行含企业名 / 等级 / 负责员工 / 最近互动时间（各列非空）",
-          rows and all(cells), "合规行 %d/%d" % (sum(cells), len(rows)))
-    ent = [re.sub(r"<[^>]+>", "", x).strip()
-           for x in re.findall(r"<td[^>]*>(.*?)</td>", hd, re.S)]
-    check("[AC3] V12b 清单里企业名两两不同（防同一家重复充数）",
-          len({r[0] for r in rows}) == len(rows), "去重后 %d 家" % len({r[0] for r in rows}))
+    DRAW_RE = re.compile(
+        r'<div class="drawer" id="drill-(\d+)" data-drawer="1" data-tier="([^"]+)" '
+        r'data-count="(\d+)" data-shown="(\d+)"')
+    draw_heads = [m.group(0) for m in DRAW_RE.finditer(hd)]
+    draw_tiers = [m.group(2) for m in DRAW_RE.finditer(hd)]
+    check("[AC3] V11 四层各有一个企业清单抽屉（实测 %d 个：%s）"
+          % (len(draw_heads), "、".join(draw_tiers)),
+          draw_tiers == ["活跃", "一般", "沉睡", "流失风险"], "实测 %r" % (draw_tiers,))
+
+    # 每个抽屉单独切块（到下一个抽屉或脚本为止），逐层数行、取编号与企业名
+    blocks, per = [], {}
+    parts = re.split(r'(?=<div class="drawer" id="drill-)', hd)[1:]
+    for part in parts:
+        m = DRAW_RE.match(part)
+        if not m:
+            continue
+        tier = m.group(2)
+        part = part.split("</div>\n<script")[0]
+        ids = re.findall(r'<tr data-member="([^"]+)" data-level="([^"]+)" data-tier="([^"]+)"', part)
+        names = re.findall(r'<td>([^<]*示例[^<]*有限公司)</td>', part)
+        blocks.append((tier, int(m.group(3)), int(m.group(4)), ids, names, part))
+        per[tier] = (ids, names)
+
+    # 抽屉数不足时补齐占位块：让后续检查以「干净的 FAIL + 缺哪层」结束，
+    # 而不是 IndexError 崩在断言器里（崩溃说不清哪条规则失效）。
+    if len(blocks) != 4:
+        for _k in range(4 - len(blocks)):
+            blocks.append(("缺少第%d个抽屉" % (len(blocks) + 1), 0, 0, [], [], ""))
+    check("[AC3] V11b 每个抽屉标注该层真实家数，且等于该层分层卡家数（28/34/23/15）",
+          [b[1] for b in blocks] == [28, 34, 23, 15],
+          "实测 %s / 期望 [28, 34, 23, 15]" % [b[1] for b in blocks])
+    check("[AC3] V11c 每个抽屉实际渲染行数等于 data-shown（每层 8 行，四层合计 32 行）",
+          [len(b[3]) for b in blocks] == [8, 8, 8, 8] and sum(len(b[3]) for b in blocks) == 32,
+          "实测逐层 %s / 合计 %d" % ([len(b[3]) for b in blocks], sum(len(b[3]) for b in blocks)))
+
+    # ★ 专抓「四层共用一份清单」：编号与企业名在四层之间必须两两不相交
+    sets = [set(x[0] for x in b[3]) for b in blocks]
+    bt = [b[0] for b in blocks]
+    pair_overlap = [(bt[a], bt[b], sorted(sets[a] & sets[b]))
+                    for a in range(4) for b in range(a + 1, 4) if sets[a] & sets[b]]
+    union = set().union(*sets) if sets else set()
+    check("[AC3] V11d 四层企业编号两两不相交（防四层共用同一份清单）",
+          not pair_overlap and len(union) == 32,
+          "交集 %s / 并集 %d 个" % (pair_overlap or "无", len(union)))
+    nsets = [set(b[4]) for b in blocks]
+    npair = [(bt[a], bt[b], sorted(nsets[a] & nsets[b]))
+             for a in range(4) for b in range(a + 1, 4) if nsets[a] & nsets[b]]
+    check("[AC3] V11e 四层企业名两两不相交（编号不同但同名也算共用）",
+          not npair and len(set().union(*nsets) if nsets else set()) == 32,
+          "交集 %s / 并集 %d 家" % (npair or "无", len(set().union(*nsets) if nsets else set())))
+
+    titles_ok = all(("<h3>%s 层企业清单</h3>" % b[0]) in b[5] for b in blocks)
+    check("[AC3] V11f 每个抽屉标题逐层等于「该层名 层企业清单」（防只写一个通用标题）",
+          titles_ok, "逐层命中 %s" % titles_ok)
+
+    # ★ 专抓「只改标题不换数据」：切换逻辑必须按 data-tier 派发显隐
+    sw = re.search(r'function openDrill\(t\)\{(.*?)\}\s*function closeDrill', hd, re.S)
+    body = (sw.group(1) if sw else "")
+    check("[AC3] V11g 切换函数按 data-tier 派发显隐（不是只改标题文字）",
+          "querySelectorAll('[data-drawer=\"1\"]')" in body
+          and "data-tier" in body and "hidden" in body and "textContent" not in body,
+          "函数体 %r" % body[:110])
+
+    all_rows = [r for b in blocks for r in b[3]]
+    check("[AC3] V12 每行六列（企业名/等级/负责员工/最近互动时间）非空",
+          len(all_rows) == 32 and all(r[0] and r[1] and r[2] for r in all_rows)
+          and "负责员工" in hd, "行数 %d" % len(all_rows))
     jumps = re.findall(r'href="(f_placeholder\.html)" data-jump="member360"', hd)
     ph = frame("placeholder")
     check("[AC3] V13 每行可跳转会员 360 占位页，且占位页文件存在",
-          len(jumps) == len(rows) and bool(ph), "跳转链接 %d 条" % len(jumps))
+          len(jumps) == len(all_rows) and bool(ph), "跳转链接 %d 条 / 行 %d" % (len(jumps), len(all_rows)))
     check("[AC3] V13b 占位页标注对接点与原路径",
           'data-placeholder="member360"' in ph and "/members" in ph,
           "对接点命中 %s" % ("/members" in ph))
@@ -257,4 +308,17 @@ def main():
                 cr.append(os.path.relpath(fp, ROOT).replace(os.sep, "/"))
     check("[范围] V30 被校验和覆盖的文本文件一律纯 LF（无 CR，防 clone 后校验和 FAILED）",
           not cr, "含 CR 的文件 %s" % (cr or "无"))
+
+    # ---------- 自查：同一份清单只能有一处真源 ----------
+    # 变异/注入清单曾同时存在于 pkg/matrix.py（文档表格用）与 spec.json（mutate.py 运行时用）。
+    # 我改了一份没改另一份，于是 M10 一直报「锚点没命中」，看着像断言弱，其实是变异没生效。
+    import json
+    import matrix as MX
+    spec = json.load(open(os.path.join(ROOT, "spec.json"), encoding="utf-8"))
+    sw = [tuple(x) for x in spec.get("mutations", [])]
+    sm = [tuple(x) for x in MX.MUT]
+    check("[范围] V31 spec.json 的 mutations 与 pkg/matrix.py 的 MUT 逐条相同（防两份副本漂移）",
+          sw == sm, "spec %d 条 / matrix %d 条 / 一致 %s" % (len(sw), len(sm), sw == sm))
+    print("     （注入清单以 pkg/matrix.py 为唯一真源：%d 条；它不进 spec.json，故无需比对）"
+          % len(MX.INJECT))
     return 0

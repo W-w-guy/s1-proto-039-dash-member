@@ -52,6 +52,7 @@ color:#0052d9;font-size:12px;line-height:16px;text-align:center;flex:none;cursor
 .brow .bn{width:60px;color:#646a73;flex:none}
 .brow .bb{height:16px;background:#7b9ff5;border-radius:3px}
 .brow .bv{color:#1f2329;font-variant-numeric:tabular-nums}
+.drawer[hidden]{display:none}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:560px;background:#fff;
 box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 18px;overflow:auto}
 .drawer h3{margin:0 0 4px;font-size:16px}
@@ -204,9 +205,10 @@ def _mini(empty=False):
 
 def _script():
     return """
-function openDrill(s){var d=document.getElementById('drill');if(d){d.hidden=false;
-document.getElementById('drillTier').textContent=s;}}
-function closeDrill(){var d=document.getElementById('drill');if(d)d.hidden=true;}
+function openDrill(t){var all=document.querySelectorAll('[data-drawer="1"]');
+for(var i=0;i<all.length;i++){all[i].hidden=(all[i].getAttribute('data-tier')!==t);}}
+function closeDrill(){var all=document.querySelectorAll('[data-drawer="1"]');
+for(var i=0;i<all.length;i++){all[i].hidden=true;}}
 document.addEventListener('click',function(e){
 var t=e.target.closest('[data-time],[data-site]');
 if(t&&t.parentElement&&t.parentElement.dataset.seg){
@@ -216,23 +218,36 @@ t.classList.add('on');}});
 
 
 def _drawer():
-    rows = E.drill_rows()
-    L = ['<div class="drawer" id="drill" data-drawer="1" data-tier="%s">' % H.esc(E.DRILL_TIER),
-         '<span class="close" onclick="closeDrill()">✕</span>',
-         '<h3>%s 层企业清单</h3>' % H.esc(E.DRILL_TIER),
-         '<div class="hint" id="drillTier">共 %d 家（虚构）；点击企业可跳转会员 360 占位页。</div>'
-         % len(rows)]
-    L.append('<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th>'
-             '<th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>')
-    for mid, ent, lvl, owner, last in rows:
-        L.append('<tr data-member="%s" data-level="%s"><td>%s</td><td>%s</td><td>%s</td>'
-                 '<td>%s</td><td>%s</td><td><a class="link" href="f_placeholder.html" '
-                 'data-jump="member360">打开会员 360</a></td></tr>'
-                 % (H.esc(mid), H.esc(lvl), H.esc(mid), H.esc(ent), H.esc(lvl),
-                    H.esc(owner), H.esc(last)))
-    L.append('</tbody></table>')
-    L.append('<div class="hint" style="margin-top:10px">清单按最近互动时间倒序，最多 20 条。</div>')
-    L.append('</div>')
+    """四层各一套企业清单，全部**服务端渲染**进 DOM，只有首屏那一层默认展开。
+
+    第一版只渲染了活跃层一份，openDrill() 只改标题、行数据不变 —— 点其它层
+    看到的还是活跃层的企业。改成四个 [data-drawer] 块后，切换只做显隐，
+    数据始终在 HTML 里（预检不跑 JS 也能读到每一层的清单）。
+    """
+    counts = {t[0]: t[1] for t in E.tier_rows()}
+    L = []
+    for k, (tier, rows) in enumerate(E.DRILL.items()):
+        L.append('<div class="drawer" id="drill-%d" data-drawer="1" data-tier="%s" '
+                 'data-count="%d" data-shown="%d"%s>'
+                 % (k, H.esc(tier), counts.get(tier, 0), len(rows),
+                    "" if tier == E.DRILL_TIER else " hidden"))
+        L.append('<span class="close" onclick="closeDrill()">✕</span>')
+        L.append('<h3>%s 层企业清单</h3>' % H.esc(tier))
+        L.append('<div class="hint" id="drillTier-%d">本层共 %d 家（虚构）；此处按最近互动时间'
+                 '倒序示例展示前 %d 家。点击企业可跳转会员 360 占位页。</div>'
+                 % (k, counts.get(tier, 0), len(rows)))
+        L.append('<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th>'
+                 '<th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>')
+        for mid, ent, lvl, owner, last in rows:
+            L.append('<tr data-member="%s" data-level="%s" data-tier="%s"><td>%s</td>'
+                     '<td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                     '<td><a class="link" href="f_placeholder.html" data-jump="member360">'
+                     '打开会员 360</a></td></tr>'
+                     % (H.esc(mid), H.esc(lvl), H.esc(tier), H.esc(mid), H.esc(ent),
+                        H.esc(lvl), H.esc(owner), H.esc(last)))
+        L.append('</tbody></table>')
+        L.append('<div class="hint" style="margin-top:10px">清单按最近互动时间倒序，最多 20 条。</div>')
+        L.append('</div>')
     return "\n".join(L)
 
 

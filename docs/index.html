@@ -47,6 +47,7 @@ color:#0052d9;font-size:12px;line-height:16px;text-align:center;flex:none;cursor
 .brow .bn{width:60px;color:#646a73;flex:none}
 .brow .bb{height:16px;background:#7b9ff5;border-radius:3px}
 .brow .bv{color:#1f2329;font-variant-numeric:tabular-nums}
+.drawer[hidden]{display:none}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:560px;background:#fff;
 box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 18px;overflow:auto}
 .drawer h3{margin:0 0 4px;font-size:16px}
@@ -124,9 +125,10 @@ padding:8px 12px;margin-bottom:12px;font-size:13px}
 <script>window.__DATA__ = {};</script>
 <script>
 
-function openDrill(s){var d=document.getElementById('drill');if(d){d.hidden=false;
-document.getElementById('drillTier').textContent=s;}}
-function closeDrill(){var d=document.getElementById('drill');if(d)d.hidden=true;}
+function openDrill(t){var all=document.querySelectorAll('[data-drawer="1"]');
+for(var i=0;i<all.length;i++){all[i].hidden=(all[i].getAttribute('data-tier')!==t);}}
+function closeDrill(){var all=document.querySelectorAll('[data-drawer="1"]');
+for(var i=0;i<all.length;i++){all[i].hidden=true;}}
 document.addEventListener('click',function(e){
 var t=e.target.closest('[data-time],[data-site]');
 if(t&&t.parentElement&&t.parentElement.dataset.seg){
