@@ -19,8 +19,8 @@ SHOTS = os.path.join(DOCS, "shots")
 # 断言会自洽通过。
 EXP_TIERS = ["活跃", "一般", "沉睡", "流失风险"]
 EXP_TCNT = [28, 34, 23, 15]
-EXP_TPREV = [24, 36, 22, 18]
-EXP_TDIFF = [4, -2, 1, -3]
+EXP_TPREV = [24, 36, 23, 17]
+EXP_TDIFF = [4, -2, 0, -2]
 EXP_NODES = ["发起", "员工审核通过", "对方确认", "撮合成功"]
 EXP_NCNT = [156, 118, 87, 52]
 EXP_NCONV = [1000, 756, 737, 598]
@@ -81,9 +81,19 @@ def main():
           all(t[1] - t[2] == t[3] for t in ts),
           "逐层 %s" % ["%d-%d=%d" % (t[1], t[2], t[3]) for t in ts])
     mom = re.findall(r'data-mom="1">环比 ([^<]+)</div>', h)
-    check("[AC1] V03c 页面环比文案带方向符号与家数（实测 %d 条）" % len(mom),
-          len(mom) == 4 and all(("▲" in x or "▼" in x or "—" in x) and "家" in x for x in mom),
-          "实测 %s" % mom)
+
+    def _want_sym(d):
+        return "▲" if d > 0 else ("▼" if d < 0 else "—")
+
+    # 判据必须有判别力：不能写成「含任一方向符号」——那样恒为 ▲ 也能通过。
+    # 逐层断言符号与该层 diff 的符号**一一对应**，并要求家数文案含 +N / −N / 0。
+    syms = [m.strip()[0] for m in mom]
+    check("[AC1] V03c 页面环比方向符号逐层与该层差值的符号一一对应（▲正 / ▼负 / —零）",
+          len(mom) == 4 and syms == [_want_sym(t[3]) for t in ts],
+          "实测符号 %s / 期望 %s" % (syms, [_want_sym(t[3]) for t in ts]))
+    nums_ok = all(("%+d" % t[3]) in m for t, m in zip(ts, mom))
+    check("[AC1] V03d 页面环比家数与该层差值逐层相等（带正负号）", nums_ok,
+          "逐层 %s" % [(t[3], m[:14]) for t, m in zip(ts, mom)])
     rules = re.findall(r'<div class="rl">判定阈值：([^<]+)</div>', h)
     check("[AC1] V04 4 层各带判定阈值说明，且文案两两不同", len(rules) == 4 and len(set(rules)) == 4,
           "实测 %d 条 / 去重 %d 条" % (len(rules), len(set(rules))))
