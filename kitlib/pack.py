@@ -10,8 +10,11 @@ import os
 import sys
 import zipfile
 
-SKIP_DIRS = {"__pycache__", ".git", "report", ".pytest_cache", ".hypothesis",
-             "_frames"}
+# SKIP_DIRS：zip 与 SHA256SUMS 都排除（生成中间物）。
+SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", ".hypothesis", "_frames"}
+# SUMS_SKIP_DIRS：**进 zip 但排不进校验和**。report/ 是双平台实跑日志，买家要能打开看；
+# 但每次跑测试内容都变，列进校验和会让买家跑一遍就 mismatch（#2757 实测）。
+SUMS_SKIP_DIRS = {"report"}
 SKIP_FILES = {"SHA256SUMS.txt"}
 # 临时/私有文件一律不进包：用**显式前缀**，不要用「下划线开头一律排除」——
 # 那会连带把 __init__.py / __main__.py 滤掉（#1998/#2055/#2153/#2582 各踩一次，
@@ -46,10 +49,14 @@ def walk(root):
                 continue
             if fn not in KEEP_NAMES and fn.startswith(SKIP_PREFIX):
                 continue
-            if os.path.splitext(fn)[1].lower() in SKIP_EXT:
+            rel = os.path.relpath(os.path.join(dp, fn), root).replace(os.sep, "/")
+            ext = os.path.splitext(fn)[1].lower()
+            # .log 默认不进包（多为临时日志），但 report/ 下的实跑日志是交付证据，
+            # 买家要能打开看 —— 它们在 zip 里、但按 SUMS_SKIP_DIRS 不进校验和。
+            if ext in SKIP_EXT and not (ext == ".log" and rel.startswith("report/")):
                 continue
             fp = os.path.join(dp, fn)
-            yield os.path.join(fp), os.path.relpath(fp, root).replace(os.sep, "/")
+            yield fp, rel
 
 
 def write_sums(root, items):
@@ -68,7 +75,8 @@ def build(root, zip_path):
         print("NON-ASCII FILENAME", non_ascii)
         return 2
     keep = [it for it in items
-            if os.path.splitext(it[0])[1].lower() not in SUMS_SKIP_EXT
+            if it[1].split("/")[0] not in SUMS_SKIP_DIRS
+            and os.path.splitext(it[0])[1].lower() not in SUMS_SKIP_EXT
             and not it[1].startswith(SUMS_SKIP_PREFIX)]
     sums, n = write_sums(root, keep)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:

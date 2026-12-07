@@ -25,6 +25,15 @@ def acceptance(acs, ver_out):
               "**实际输出原文**：", "", "```"]
         L += picked or [MISS]
         L += ["```", ""]
+    # 范围类证据单独成节：工单【交付物】/【本单范围】点名、但不属于 4 条 AC 的判据
+    # 必须也出现在凭证里，否则买家只看 ACCEPTANCE 会以为这些没验过。
+    scope = [l for l in lines if l.startswith(("[PASS] [范围]", "[FAIL] [范围]", "[SKIP] [范围]"))]
+    if scope:
+        L += ["## 工单点名但不在 4 条 AC 内的交付项（范围类证据）", "",
+              "**复核命令**：`python tools/verify.py`", "",
+              "**实际输出原文**：", "", "```"]
+        L += scope
+        L += ["```", ""]
     L += ["## 汇总", "", "```", lines[-1] if lines else "", "```", ""]
     return "\n".join(L)
 

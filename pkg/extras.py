@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
-"""附加交付物：14 帧 HTML + 真实浏览器截图 + 交互说明 + 验收判据表。"""
+"""附加交付物：单文件原型 + 独立占位页 + 四帧状态画板 + 真实浏览器截图 + 交互说明 + 验收判据表。
+
+交付形态（本条来自客户退回意见）：**能被双击打开、点了真有反应的文件**必须随包交付。
+上一版把 14 帧全放在 docs/_frames/（打包时被排除），交付出去的 docs/index.html 又是
+「主画板」那一帧、不带抽屉，于是点分层毫无反应。现在：
+  · docs/index.html         单文件原型：9 组视图 + 四层抽屉 + 四个状态画板（?state=）
+  · docs/f_placeholder.html 会员 360 占位页（独立可打开，交互说明 I2 直接指向它）
+  · docs/state_*.html       四帧状态画板（与 10~13 张截图一一对应）
+  · docs/_frames/           仅供截图渲染，不进 zip（不依赖它也能复核）
+"""
 import os
 
 import engine as E
@@ -8,6 +17,7 @@ import page as P
 from kitlib import shot as S_
 from kitlib import tables as T
 
+# 截图作业：(帧名, png, 宽, 高)
 JOBS = [
     ("main",        "01_dash_member.png",        1440, 1700),
     ("quarter",     "02_range_quarter.png",      1440, 1700),
@@ -21,13 +31,27 @@ JOBS = [
     ("loading",     "13_state_loading.png",      1440, 700),
 ]
 
+# 交付到 docs/ 顶层、必须进 zip 的文件：(文件名, 帧名)
+DELIVER = [("index.html", "main"),
+           ("f_placeholder.html", "placeholder"),
+           ("state_small.html", "small"),
+           ("state_nomodule.html", "nomodule"),
+           ("state_error.html", "error"),
+           ("state_loading.html", "loading")]
+
 
 def write_extras(docs):
     out = []
-    idx = os.path.join(docs, "index.html")
-    with open(idx, "w", encoding="utf-8", newline="\n") as f:
-        f.write(P.build("main"))
-    out.append(idx)
+    bad = E.selfcheck_views()
+    if bad:
+        print("[FAIL] 视图数据不自洽：%s" % bad)
+        raise SystemExit(2)
+    for fn, frame in DELIVER:
+        p = os.path.join(docs, fn)
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(P.build(frame))
+        print("WROTE docs/%s %d bytes" % (fn, os.path.getsize(p)))
+        out.append(p)
 
     shotdir = os.path.join(docs, "shots")
     tmpdir = os.path.join(docs, "_frames")
@@ -52,8 +76,20 @@ def write_extras(docs):
 
 def _interaction():
     L = ["# 交互说明（管理驾驶舱 · 会员与对接分页 DASH-MEMBER，全部虚构）", "",
-         "> 单文件 HTML，零外链，断网双击即可打开。内容由服务端渲染进 HTML，JS 只负责交互。",
-         "> 会员总数 100 家（虚构）；分层阈值为虚构值。", "",
+         "> 单文件 HTML，零外链，断网双击即可打开。内容由服务端渲染进 HTML，JS 只负责显隐与切换。",
+         "> 会员总数：全部站点 100 家、示例站点甲 65 家、示例站点乙 35 家（虚构）；分层阈值为虚构值。", "",
+         "## 〇、随包交付的可打开文件", "",
+         "| 文件 | 内容 | 怎么打开 |", "| --- | --- | --- |",
+         "| `index.html` | 主画板（含全部 9 组视图 + 四层下钻抽屉 + 四个状态画板） | 双击 |",
+         "| `f_placeholder.html` | 会员 360 占位页（下钻清单里「打开会员 360」的落点） | 双击，或从清单点链接 |",
+         "| `state_small.html` | 状态画板 · 样本不足 | 双击（等价于 `index.html?state=small`） |",
+         "| `state_nomodule.html` | 状态画板 · 某模块无数据（其余模块照常渲染） | 双击（等价于 `index.html?state=nomodule`） |",
+         "| `state_error.html` | 状态画板 · 报错 | 双击（等价于 `index.html?state=error`） |",
+         "| `state_loading.html` | 状态画板 · 加载中 | 双击（等价于 `index.html?state=loading`） |", "",
+         "`index.html` 还支持三个查询参数，便于直接定位到某一画面：", "",
+         "- `?view=本季度|全部站点` —— 直接打开某组（时间 × 站点）视图；",
+         "- `?open=活跃` —— 打开某一层的企业清单抽屉；",
+         "- `?state=small` —— 直接显示某一帧状态画板。", "",
          "## 一、页面结构", "",
          "| 区块 | 内容 |", "| --- | --- |",
          "| 顶部筛选 | 时间范围（%s）、站点（%s） |" % (" / ".join(E.RANGES), " / ".join(E.SITES)),
@@ -68,18 +104,28 @@ def _interaction():
          "| 员工服务排行 | 负责会员数、本月互动次数、撮合成功数（按撮合成功数降序） |", "",
          "## 二、交互点", "",
          "| 编号 | 触发 | 效果 |", "| --- | --- | --- |",
-         "| I1 | 点击任一分层卡片 | 打开该层企业清单抽屉，列出企业名、等级、负责员工、最近互动时间 |",
-         "| I2 | 点击清单内「打开会员 360」 | 跳转会员 360 占位页 `f_placeholder.html` |",
+         "| I1 | 点击任一分层卡片 | 打开**该层**企业清单抽屉（四层各一份数据，切换只做显隐），列出会员编号、企业名、等级、负责员工、最近互动时间 |",
+         "| I2 | 点击清单内「打开会员 360」 | 跳转会员 360 占位页 `f_placeholder.html`（随包交付，双击也可直接打开） |",
          "| I3 | 悬浮指标后的 ? | 显示该指标口径（分层阈值与漏斗节点定义） |",
-         "| I4 | 切换时间范围 | 本月 / 本季度 / 自定义（自定义显示 %s 至 %s） |" % E.CUSTOM_RANGE,
-         "| I5 | 切换站点 | 全部站点 / 示例站点甲 / 示例站点乙（切换后数据同步重算） |", "",
-         "## 三、口径", ""]
+         "| I4 | 切换时间范围 | 本月 / 本季度 / 自定义（自定义为 %s 至 %s）；**切换后分层、漏斗、需求、活动、员工、小程序六个模块的数据同步换成该区间的数据** |" % E.CUSTOM_RANGE,
+         "| I5 | 切换站点 | 全部站点 / 示例站点甲 / 示例站点乙；**切换后数据同步重算**（会员总数 100 / 65 / 35，四层家数、漏斗、活动、员工均按该站点给出） |",
+         "| I6 | 查询参数 `?state=` | 直接显示样本不足 / 某模块无数据 / 报错 / 加载中四帧之一 |", "",
+         "## 三、9 组视图的数据（切换即换数据，全部写在 HTML 里）", "",
+         "| 时间 | 站点 | 会员总数 | 四层家数 | 漏斗首/末节点 |", "| --- | --- | --- | --- | --- |"]
+    for (rng, site) in E.VIEW_KEYS:
+        ts = [t[1] for t in E.view_tiers(rng, site)]
+        fn = E.view_funnel(rng, site)
+        L.append("| %s | %s | %d | %s | %d / %d |"
+                 % (rng, site, E.SITE_TOTAL[site], " / ".join(str(x) for x in ts),
+                    fn[0][1], fn[3][1]))
+    L += ["", "## 四、口径", ""]
     L += ["- **%s**：%s" % (n, r) for n, _c, _p, r in E.TIERS]
-    L += ["- 环比 = 本月家数 − 上月家数（正为增加）；四层为互斥全集，家数合计 100、环比之和 0",
+    L += ["- 环比 = 本月家数 − 上月家数（正为增加）；四层为互斥全集，家数合计 = 该站点会员总数、环比之和 0",
           "- 层间转化率 = 本节点数量 ÷ 上一节点数量，保留 1 位小数（整数 half-up，不碰 float）",
           "- 首节点「发起」以自身为分母，恒 100.0%",
           "- 平均撮合天数 = 从发起到达到该节点的自然日数均值",
-          "- 三条自洽恒等式：分层家数合计 = 员工负责会员合计 = 100；员工撮合成功合计 = 漏斗末节点 52；需求类型合计 = 漏斗首节点 156", ""]
+          "- 自洽恒等式（每组视图各自成立，生成时逐组断言）：分层家数合计 = 员工负责会员合计 = 该站点会员总数；"
+          "员工撮合成功合计 = 该组漏斗末节点；需求类型合计 = 该组漏斗首节点", ""]
     return L
 
 
@@ -102,19 +148,12 @@ def _matrix():
     L += ["", "## 四、变异清单（%d 处）" % len(MX.MUT), "",
           "| 编号 | 注入内容 | 落点 |", "| --- | --- | --- |"]
     for name, rel, _old, _new in MX.MUT:
-        L.append("| %s | %s | `%s` |" % (name.split(" ", 1)[0], name.split(" ", 1)[1], rel))
-    L += ["", "## 五、不通过怎么办", "",
-          "| 情形 | 处置 |", "| --- | --- |",
-          "| 任一断言 FAIL | 判交付件缺陷，整改后整轮重跑 |",
-          "| 任一变异 / 注入未被抓到 | 判该判据失效（不是「变异无效」），补强断言或改锚点后重跑 |",
-          "| 截图缺失 | 判证据不全，重跑 `python tools/gen.py` 生成 |",
-          "| 页面与 CSV 不一致 | 判自洽性缺陷，以 `verify.py` 实测输出为准 |", "",
-          "## 六、可独立验收 vs 须集成后验收", "",
-          "| 项 | 类型 |", "| --- | --- |",
-          "| 四层分层、家数、环比、阈值说明 | 可独立验收（纯静态产物） |",
-          "| 漏斗四节点数量、转化率、平均撮合天数 | 可独立验收 |",
-          "| 活动成效、需求类型分布、员工排行、小程序使用 | 可独立验收 |",
-          "| 分层下钻与会员 360 占位页跳转 | 可独立验收（占位页本身由会员 360 系列实现） |",
-          "| 样本不足 / 某模块无数据 / 报错三种状态 | 可独立验收 |",
-          "| 接入真实数据源后的实时数值 | **须集成后验收**（本单只交原型） |", ""]
+        L.append("| %s | `%s` |" % (name, rel))
+    L += ["", "## 五、真点击复核（任何人都能跑）", "",
+          "```bash",
+          "python tools/verify.py          # 结构与内容断言（不依赖浏览器）",
+          "python tools/e2e_click.py       # 真实浏览器点击：点分层真的打开清单、点链接真的到占位页、",
+          "                                # 切时间/站点数据真的变、?state= 真的切到对应画板",
+          "```", "",
+          "`e2e_click.py` 需要本机有 Playwright 或 Chromium/Edge；没有时它会明确报 SKIP 而不是假装通过。", ""]
     return L

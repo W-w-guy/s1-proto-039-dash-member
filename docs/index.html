@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
 background:#f5f6f8;color:#1f2329}
 .top{background:#fff;border-bottom:1px solid #e5e6eb;padding:12px 20px;display:flex;
-gap:16px;align-items:center;flex-wrap:wrap}
+gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
 .top h1{margin:0;font-size:17px}.tag{color:#8a8f99;font-size:12px}
 .seg{display:inline-flex;border:1px solid #d9dbe0;border-radius:4px;overflow:hidden}
 .seg span{padding:6px 14px;font-size:13px;border-right:1px solid #d9dbe0;background:#fff;cursor:pointer}
@@ -23,7 +23,6 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border:1px solid #e5e6eb;padding:7px 9px;text-align:left;vertical-align:middle}
 th{background:#f7f8fa;font-weight:600;white-space:nowrap}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.hi td{background:#e8f3ff}
 .tcard{border:1px solid #e5e6eb;border-radius:6px;padding:12px 14px;cursor:pointer;background:#fafbfc}
 .tcard:hover{border-color:#0052d9;background:#f2f7ff}
 .tcard .nm{font-weight:700;font-size:15px;margin-bottom:4px}
@@ -48,11 +47,13 @@ color:#0052d9;font-size:12px;line-height:16px;text-align:center;flex:none;cursor
 .brow .bb{height:16px;background:#7b9ff5;border-radius:3px}
 .brow .bv{color:#1f2329;font-variant-numeric:tabular-nums}
 .drawer[hidden]{display:none}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:560px;background:#fff;
-box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 18px;overflow:auto}
+body.drawer-open .view .wrap{padding-right:620px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:600px;background:#fff;
+box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 18px;overflow:auto;z-index:30}
 .drawer h3{margin:0 0 4px;font-size:16px}
 .drawer .close{float:right;color:#8a8f99;cursor:pointer}
 .link{color:#0052d9;text-decoration:none;cursor:pointer}
+.view[hidden]{display:none}
 .state{background:#fff;border:1px dashed #d9dbe0;border-radius:6px;padding:40px 20px;text-align:center}
 .state .big{font-size:30px;margin-bottom:8px}
 .state .t{font-size:16px;font-weight:600;margin-bottom:6px}
@@ -74,7 +75,10 @@ padding:8px 12px;margin-bottom:12px;font-size:13px}
 <span data-site="示例站点甲">示例站点甲</span>
 <span data-site="示例站点乙">示例站点乙</span>
 </span>
+<span class="hint">自定义区间：2026-02-01 至 2026-02-29</span>
+<span class="hint">当前视图随切换实时变化；每个视图的数据都直接写在 HTML 里。</span>
 </div>
+<section class="view" data-vs="本月|全部站点">
 <div class="wrap"><div class="grid">
 <div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
 <div class="tiers">
@@ -112,28 +116,1049 @@ padding:8px 12px;margin-bottom:12px;font-size:13px}
 <tr data-act="路演" data-sessions="4" data-reg="128" data-checkin="102" data-rate="79.7%" data-coverage="19.0%"><td>路演</td><td class="num">4</td><td class="num">128</td><td class="num">102</td><td class="num">79.7%</td><td class="num">19.0%</td></tr>
 <tr data-act="私董会" data-sessions="3" data-reg="96" data-checkin="84" data-rate="87.5%" data-coverage="11.0%"><td>私董会</td><td class="num">3</td><td class="num">96</td><td class="num">84</td><td class="num">87.5%</td><td class="num">11.0%</td></tr>
 </tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
-<div class="panel wide" data-staff="1"><h3>员工服务排行</h3>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
 <table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
-<tr data-staff="示例员工甲" data-members="18" data-talk="96" data-matched="14"><td>1</td><td>示例员工甲</td><td class="num">18</td><td class="num">96</td><td class="num">14</td></tr>
-<tr data-staff="示例员工乙" data-members="17" data-talk="88" data-matched="12"><td>2</td><td>示例员工乙</td><td class="num">17</td><td class="num">88</td><td class="num">12</td></tr>
-<tr data-staff="示例员工丙" data-members="16" data-talk="74" data-matched="10"><td>3</td><td>示例员工丙</td><td class="num">16</td><td class="num">74</td><td class="num">10</td></tr>
-<tr data-staff="示例员工丁" data-members="15" data-talk="61" data-matched="8"><td>4</td><td>示例员工丁</td><td class="num">15</td><td class="num">61</td><td class="num">8</td></tr>
-<tr data-staff="示例员工戊" data-members="17" data-talk="55" data-matched="5"><td>5</td><td>示例员工戊</td><td class="num">17</td><td class="num">55</td><td class="num">5</td></tr>
-<tr data-staff="示例员工己" data-members="17" data-talk="48" data-matched="3"><td>6</td><td>示例员工己</td><td class="num">17</td><td class="num">48</td><td class="num">3</td></tr>
+<tr data-staff="示例员工甲" data-members="18" data-talk="102" data-matched="14"><td>1</td><td>示例员工甲</td><td class="num">18</td><td class="num">102</td><td class="num">14</td></tr>
+<tr data-staff="示例员工乙" data-members="17" data-talk="95" data-matched="12"><td>2</td><td>示例员工乙</td><td class="num">17</td><td class="num">95</td><td class="num">12</td></tr>
+<tr data-staff="示例员工丙" data-members="16" data-talk="88" data-matched="10"><td>3</td><td>示例员工丙</td><td class="num">16</td><td class="num">88</td><td class="num">10</td></tr>
+<tr data-staff="示例员工丁" data-members="15" data-talk="81" data-matched="8"><td>4</td><td>示例员工丁</td><td class="num">15</td><td class="num">81</td><td class="num">8</td></tr>
+<tr data-staff="示例员工戊" data-members="17" data-talk="89" data-matched="5"><td>5</td><td>示例员工戊</td><td class="num">17</td><td class="num">89</td><td class="num">5</td></tr>
+<tr data-staff="示例员工己" data-members="17" data-talk="87" data-matched="3"><td>6</td><td>示例员工己</td><td class="num">17</td><td class="num">87</td><td class="num">3</td></tr>
 </tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 100 家，撮合成功数合计 52 次（等于漏斗末节点）。</div></div>
 </div></div>
-<script>window.__DATA__ = {};</script>
+<div class="drawer" id="drill-0-0" data-drawer="1" data-vs="本月|全部站点" data-tier="活跃" data-count="28" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 28 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10101" data-level="金卡" data-tier="活跃"><td>M-10101</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10102" data-level="银卡" data-tier="活跃"><td>M-10102</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10103" data-level="普通" data-tier="活跃"><td>M-10103</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10104" data-level="金卡" data-tier="活跃"><td>M-10104</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10105" data-level="银卡" data-tier="活跃"><td>M-10105</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10106" data-level="普通" data-tier="活跃"><td>M-10106</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10107" data-level="金卡" data-tier="活跃"><td>M-10107</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10108" data-level="银卡" data-tier="活跃"><td>M-10108</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-0-1" data-drawer="1" data-vs="本月|全部站点" data-tier="一般" data-count="34" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 34 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20101" data-level="银卡" data-tier="一般"><td>M-20101</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20102" data-level="普通" data-tier="一般"><td>M-20102</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20103" data-level="金卡" data-tier="一般"><td>M-20103</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20104" data-level="银卡" data-tier="一般"><td>M-20104</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20105" data-level="普通" data-tier="一般"><td>M-20105</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20106" data-level="金卡" data-tier="一般"><td>M-20106</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20107" data-level="银卡" data-tier="一般"><td>M-20107</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20108" data-level="普通" data-tier="一般"><td>M-20108</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-0-2" data-drawer="1" data-vs="本月|全部站点" data-tier="沉睡" data-count="23" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 23 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30101" data-level="普通" data-tier="沉睡"><td>M-30101</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30102" data-level="金卡" data-tier="沉睡"><td>M-30102</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30103" data-level="银卡" data-tier="沉睡"><td>M-30103</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30104" data-level="普通" data-tier="沉睡"><td>M-30104</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30105" data-level="金卡" data-tier="沉睡"><td>M-30105</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30106" data-level="银卡" data-tier="沉睡"><td>M-30106</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30107" data-level="普通" data-tier="沉睡"><td>M-30107</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30108" data-level="金卡" data-tier="沉睡"><td>M-30108</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-0-3" data-drawer="1" data-vs="本月|全部站点" data-tier="流失风险" data-count="15" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 15 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40101" data-level="金卡" data-tier="流失风险"><td>M-40101</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40102" data-level="银卡" data-tier="流失风险"><td>M-40102</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40103" data-level="普通" data-tier="流失风险"><td>M-40103</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40104" data-level="金卡" data-tier="流失风险"><td>M-40104</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40105" data-level="银卡" data-tier="流失风险"><td>M-40105</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40106" data-level="普通" data-tier="流失风险"><td>M-40106</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40107" data-level="金卡" data-tier="流失风险"><td>M-40107</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40108" data-level="银卡" data-tier="流失风险"><td>M-40108</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="本月|示例站点甲" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="17" data-prev="15" data-diff="2" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">17<small>家 · 占 26.2%</small></div><div class="mom up" data-mom="1">环比 ▲ +2 家（上月 15 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="22" data-prev="23" data-diff="-1" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">22<small>家 · 占 33.8%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 23 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="14" data-prev="13" data-diff="1" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">14<small>家 · 占 21.5%</small></div><div class="mom up" data-mom="1">环比 ▲ +1 家（上月 13 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="12" data-prev="14" data-diff="-2" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">12<small>家 · 占 18.5%</small></div><div class="mom down" data-mom="1">环比 ▼ -2 家（上月 14 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 65 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="101" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">101</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="76" data-conv="752" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">76</span><span class="cv">75.2%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:75%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="56" data-conv="737" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">56</span><span class="cv">73.7%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="33" data-conv="589" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">33</span><span class="cv">58.9%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:32%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="27"><span class="bn">融资</span><span class="bb" style="width:135px"></span><span class="bv">27（26.7%）</span></div>
+<div class="brow" data-type="采购" data-count="25"><span class="bn">采购</span><span class="bb" style="width:125px"></span><span class="bv">25（24.8%）</span></div>
+<div class="brow" data-type="合作" data-count="20"><span class="bn">合作</span><span class="bb" style="width:100px"></span><span class="bv">20（19.8%）</span></div>
+<div class="brow" data-type="人才" data-count="17"><span class="bn">人才</span><span class="bb" style="width:85px"></span><span class="bv">17（16.8%）</span></div>
+<div class="brow" data-type="场地" data-count="12"><span class="bn">场地</span><span class="bb" style="width:60px"></span><span class="bv">12（11.9%）</span></div>
+</div><div class="hint">合计 101 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="268 人"><td>周活跃用户</td><td class="num">268 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="78.5%"><td>认证用户占比</td><td class="num">78.5%</td><td class="hint">51 / 65 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="41 条"><td>发布动态数</td><td class="num">41 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 12 场 · 报名 440 人次 · 签到 371 人次 · 签到率 84.3%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="4" data-reg="160" data-checkin="132" data-rate="82.5%" data-coverage="19.0%"><td>沙龙</td><td class="num">4</td><td class="num">160</td><td class="num">132</td><td class="num">82.5%</td><td class="num">19.0%</td></tr>
+<tr data-act="培训" data-sessions="3" data-reg="120" data-checkin="106" data-rate="88.3%" data-coverage="15.0%"><td>培训</td><td class="num">3</td><td class="num">120</td><td class="num">106</td><td class="num">88.3%</td><td class="num">15.0%</td></tr>
+<tr data-act="路演" data-sessions="3" data-reg="96" data-checkin="77" data-rate="80.2%" data-coverage="13.0%"><td>路演</td><td class="num">3</td><td class="num">96</td><td class="num">77</td><td class="num">80.2%</td><td class="num">13.0%</td></tr>
+<tr data-act="私董会" data-sessions="2" data-reg="64" data-checkin="56" data-rate="87.5%" data-coverage="7.0%"><td>私董会</td><td class="num">2</td><td class="num">64</td><td class="num">56</td><td class="num">87.5%</td><td class="num">7.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="12" data-talk="72" data-matched="9"><td>1</td><td>示例员工甲</td><td class="num">12</td><td class="num">72</td><td class="num">9</td></tr>
+<tr data-staff="示例员工乙" data-members="11" data-talk="65" data-matched="8"><td>2</td><td>示例员工乙</td><td class="num">11</td><td class="num">65</td><td class="num">8</td></tr>
+<tr data-staff="示例员工丙" data-members="10" data-talk="58" data-matched="6"><td>3</td><td>示例员工丙</td><td class="num">10</td><td class="num">58</td><td class="num">6</td></tr>
+<tr data-staff="示例员工丁" data-members="10" data-talk="56" data-matched="5"><td>4</td><td>示例员工丁</td><td class="num">10</td><td class="num">56</td><td class="num">5</td></tr>
+<tr data-staff="示例员工戊" data-members="11" data-talk="59" data-matched="3"><td>5</td><td>示例员工戊</td><td class="num">11</td><td class="num">59</td><td class="num">3</td></tr>
+<tr data-staff="示例员工己" data-members="11" data-talk="57" data-matched="2"><td>6</td><td>示例员工己</td><td class="num">11</td><td class="num">57</td><td class="num">2</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 65 家，撮合成功数合计 33 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-1-0" data-drawer="1" data-vs="本月|示例站点甲" data-tier="活跃" data-count="17" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 17 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10201" data-level="金卡" data-tier="活跃"><td>M-10201</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10202" data-level="银卡" data-tier="活跃"><td>M-10202</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10203" data-level="普通" data-tier="活跃"><td>M-10203</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10204" data-level="金卡" data-tier="活跃"><td>M-10204</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10205" data-level="银卡" data-tier="活跃"><td>M-10205</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10206" data-level="普通" data-tier="活跃"><td>M-10206</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10207" data-level="金卡" data-tier="活跃"><td>M-10207</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10208" data-level="银卡" data-tier="活跃"><td>M-10208</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-1-1" data-drawer="1" data-vs="本月|示例站点甲" data-tier="一般" data-count="22" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 22 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20201" data-level="银卡" data-tier="一般"><td>M-20201</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20202" data-level="普通" data-tier="一般"><td>M-20202</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20203" data-level="金卡" data-tier="一般"><td>M-20203</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20204" data-level="银卡" data-tier="一般"><td>M-20204</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20205" data-level="普通" data-tier="一般"><td>M-20205</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20206" data-level="金卡" data-tier="一般"><td>M-20206</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20207" data-level="银卡" data-tier="一般"><td>M-20207</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20208" data-level="普通" data-tier="一般"><td>M-20208</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-1-2" data-drawer="1" data-vs="本月|示例站点甲" data-tier="沉睡" data-count="14" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 14 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30201" data-level="普通" data-tier="沉睡"><td>M-30201</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30202" data-level="金卡" data-tier="沉睡"><td>M-30202</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30203" data-level="银卡" data-tier="沉睡"><td>M-30203</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30204" data-level="普通" data-tier="沉睡"><td>M-30204</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30205" data-level="金卡" data-tier="沉睡"><td>M-30205</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30206" data-level="银卡" data-tier="沉睡"><td>M-30206</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30207" data-level="普通" data-tier="沉睡"><td>M-30207</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30208" data-level="金卡" data-tier="沉睡"><td>M-30208</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-1-3" data-drawer="1" data-vs="本月|示例站点甲" data-tier="流失风险" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40201" data-level="金卡" data-tier="流失风险"><td>M-40201</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40202" data-level="银卡" data-tier="流失风险"><td>M-40202</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40203" data-level="普通" data-tier="流失风险"><td>M-40203</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40204" data-level="金卡" data-tier="流失风险"><td>M-40204</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40205" data-level="银卡" data-tier="流失风险"><td>M-40205</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40206" data-level="普通" data-tier="流失风险"><td>M-40206</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40207" data-level="金卡" data-tier="流失风险"><td>M-40207</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40208" data-level="银卡" data-tier="流失风险"><td>M-40208</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="本月|示例站点乙" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="11" data-prev="9" data-diff="2" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">11<small>家 · 占 31.4%</small></div><div class="mom up" data-mom="1">环比 ▲ +2 家（上月 9 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="12" data-prev="13" data-diff="-1" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">12<small>家 · 占 34.3%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 13 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="8" data-prev="8" data-diff="0" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">8<small>家 · 占 22.9%</small></div><div class="mom flat" data-mom="1">环比 — +0 家（上月 8 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="4" data-prev="5" data-diff="-1" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">4<small>家 · 占 11.4%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 5 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="banner" data-small="1" style="margin-top:12px">样本不足 10 家，环比仅供参考（阈值：任一分层少于 10 家即提示）。</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 35 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="34" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">34</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="27" data-conv="794" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">27</span><span class="cv">79.4%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:79%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="19" data-conv="704" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">19</span><span class="cv">70.4%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="12" data-conv="632" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">12</span><span class="cv">63.2%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:35%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="9"><span class="bn">融资</span><span class="bb" style="width:45px"></span><span class="bv">9（26.5%）</span></div>
+<div class="brow" data-type="采购" data-count="8"><span class="bn">采购</span><span class="bb" style="width:40px"></span><span class="bv">8（23.5%）</span></div>
+<div class="brow" data-type="合作" data-count="7"><span class="bn">合作</span><span class="bb" style="width:35px"></span><span class="bv">7（20.6%）</span></div>
+<div class="brow" data-type="人才" data-count="6"><span class="bn">人才</span><span class="bb" style="width:30px"></span><span class="bv">6（17.6%）</span></div>
+<div class="brow" data-type="场地" data-count="4"><span class="bn">场地</span><span class="bb" style="width:20px"></span><span class="bv">4（11.8%）</span></div>
+</div><div class="hint">合计 34 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="144 人"><td>周活跃用户</td><td class="num">144 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="77.1%"><td>认证用户占比</td><td class="num">77.1%</td><td class="hint">27 / 35 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="22 条"><td>发布动态数</td><td class="num">22 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 5 场 · 报名 184 人次 · 签到 156 人次 · 签到率 84.8%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="2" data-reg="80" data-checkin="66" data-rate="82.5%" data-coverage="9.0%"><td>沙龙</td><td class="num">2</td><td class="num">80</td><td class="num">66</td><td class="num">82.5%</td><td class="num">9.0%</td></tr>
+<tr data-act="培训" data-sessions="1" data-reg="40" data-checkin="36" data-rate="90.0%" data-coverage="5.0%"><td>培训</td><td class="num">1</td><td class="num">40</td><td class="num">36</td><td class="num">90.0%</td><td class="num">5.0%</td></tr>
+<tr data-act="路演" data-sessions="1" data-reg="32" data-checkin="26" data-rate="81.3%" data-coverage="4.0%"><td>路演</td><td class="num">1</td><td class="num">32</td><td class="num">26</td><td class="num">81.3%</td><td class="num">4.0%</td></tr>
+<tr data-act="私董会" data-sessions="1" data-reg="32" data-checkin="28" data-rate="87.5%" data-coverage="2.0%"><td>私董会</td><td class="num">1</td><td class="num">32</td><td class="num">28</td><td class="num">87.5%</td><td class="num">2.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="6" data-talk="42" data-matched="3"><td>1</td><td>示例员工甲</td><td class="num">6</td><td class="num">42</td><td class="num">3</td></tr>
+<tr data-staff="示例员工乙" data-members="6" data-talk="40" data-matched="3"><td>2</td><td>示例员工乙</td><td class="num">6</td><td class="num">40</td><td class="num">3</td></tr>
+<tr data-staff="示例员工丙" data-members="6" data-talk="38" data-matched="2"><td>3</td><td>示例员工丙</td><td class="num">6</td><td class="num">38</td><td class="num">2</td></tr>
+<tr data-staff="示例员工丁" data-members="5" data-talk="31" data-matched="2"><td>4</td><td>示例员工丁</td><td class="num">5</td><td class="num">31</td><td class="num">2</td></tr>
+<tr data-staff="示例员工戊" data-members="6" data-talk="34" data-matched="1"><td>5</td><td>示例员工戊</td><td class="num">6</td><td class="num">34</td><td class="num">1</td></tr>
+<tr data-staff="示例员工己" data-members="6" data-talk="32" data-matched="1"><td>6</td><td>示例员工己</td><td class="num">6</td><td class="num">32</td><td class="num">1</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 35 家，撮合成功数合计 12 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-2-0" data-drawer="1" data-vs="本月|示例站点乙" data-tier="活跃" data-count="11" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 11 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10301" data-level="金卡" data-tier="活跃"><td>M-10301</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10302" data-level="银卡" data-tier="活跃"><td>M-10302</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10303" data-level="普通" data-tier="活跃"><td>M-10303</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10304" data-level="金卡" data-tier="活跃"><td>M-10304</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10305" data-level="银卡" data-tier="活跃"><td>M-10305</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10306" data-level="普通" data-tier="活跃"><td>M-10306</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10307" data-level="金卡" data-tier="活跃"><td>M-10307</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10308" data-level="银卡" data-tier="活跃"><td>M-10308</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-2-1" data-drawer="1" data-vs="本月|示例站点乙" data-tier="一般" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20301" data-level="银卡" data-tier="一般"><td>M-20301</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20302" data-level="普通" data-tier="一般"><td>M-20302</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20303" data-level="金卡" data-tier="一般"><td>M-20303</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20304" data-level="银卡" data-tier="一般"><td>M-20304</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20305" data-level="普通" data-tier="一般"><td>M-20305</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20306" data-level="金卡" data-tier="一般"><td>M-20306</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20307" data-level="银卡" data-tier="一般"><td>M-20307</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20308" data-level="普通" data-tier="一般"><td>M-20308</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-2-2" data-drawer="1" data-vs="本月|示例站点乙" data-tier="沉睡" data-count="8" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 8 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30301" data-level="普通" data-tier="沉睡"><td>M-30301</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30302" data-level="金卡" data-tier="沉睡"><td>M-30302</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30303" data-level="银卡" data-tier="沉睡"><td>M-30303</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30304" data-level="普通" data-tier="沉睡"><td>M-30304</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30305" data-level="金卡" data-tier="沉睡"><td>M-30305</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30306" data-level="银卡" data-tier="沉睡"><td>M-30306</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30307" data-level="普通" data-tier="沉睡"><td>M-30307</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30308" data-level="金卡" data-tier="沉睡"><td>M-30308</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-2-3" data-drawer="1" data-vs="本月|示例站点乙" data-tier="流失风险" data-count="4" data-shown="4" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 4 家（虚构）；按最近互动时间倒序示例展示前 4 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40301" data-level="金卡" data-tier="流失风险"><td>M-40301</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40302" data-level="银卡" data-tier="流失风险"><td>M-40302</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40303" data-level="普通" data-tier="流失风险"><td>M-40303</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40304" data-level="金卡" data-tier="流失风险"><td>M-40304</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="本季度|全部站点" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="34" data-prev="30" data-diff="4" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">34<small>家 · 占 34.0%</small></div><div class="mom up" data-mom="1">环比 ▲ +4 家（上月 30 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="33" data-prev="34" data-diff="-1" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">33<small>家 · 占 33.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 34 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="21" data-prev="22" data-diff="-1" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">21<small>家 · 占 21.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 22 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="12" data-prev="14" data-diff="-2" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">12<small>家 · 占 12.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -2 家（上月 14 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 100 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="402" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">402</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="305" data-conv="759" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">305</span><span class="cv">75.9%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:75%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="224" data-conv="734" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">224</span><span class="cv">73.4%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="134" data-conv="598" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">134</span><span class="cv">59.8%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:33%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="108"><span class="bn">融资</span><span class="bb" style="width:540px"></span><span class="bv">108（26.9%）</span></div>
+<div class="brow" data-type="采购" data-count="98"><span class="bn">采购</span><span class="bb" style="width:490px"></span><span class="bv">98（24.4%）</span></div>
+<div class="brow" data-type="合作" data-count="80"><span class="bn">合作</span><span class="bb" style="width:400px"></span><span class="bv">80（19.9%）</span></div>
+<div class="brow" data-type="人才" data-count="67"><span class="bn">人才</span><span class="bb" style="width:335px"></span><span class="bv">67（16.7%）</span></div>
+<div class="brow" data-type="场地" data-count="49"><span class="bn">场地</span><span class="bb" style="width:245px"></span><span class="bv">49（12.2%）</span></div>
+</div><div class="hint">合计 402 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="428 人"><td>周活跃用户</td><td class="num">428 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="80.0%"><td>认证用户占比</td><td class="num">80.0%</td><td class="hint">80 / 100 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="121 条"><td>发布动态数</td><td class="num">121 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 41 场 · 报名 1600 人次 · 签到 1350 人次 · 签到率 84.4%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="15" data-reg="620" data-checkin="512" data-rate="82.6%" data-coverage="28.0%"><td>沙龙</td><td class="num">15</td><td class="num">620</td><td class="num">512</td><td class="num">82.6%</td><td class="num">28.0%</td></tr>
+<tr data-act="培训" data-sessions="10" data-reg="410" data-checkin="362" data-rate="88.3%" data-coverage="22.0%"><td>培训</td><td class="num">10</td><td class="num">410</td><td class="num">362</td><td class="num">88.3%</td><td class="num">22.0%</td></tr>
+<tr data-act="路演" data-sessions="9" data-reg="330" data-checkin="266" data-rate="80.6%" data-coverage="19.0%"><td>路演</td><td class="num">9</td><td class="num">330</td><td class="num">266</td><td class="num">80.6%</td><td class="num">19.0%</td></tr>
+<tr data-act="私董会" data-sessions="7" data-reg="240" data-checkin="210" data-rate="87.5%" data-coverage="11.0%"><td>私董会</td><td class="num">7</td><td class="num">240</td><td class="num">210</td><td class="num">87.5%</td><td class="num">11.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="18" data-talk="102" data-matched="36"><td>1</td><td>示例员工甲</td><td class="num">18</td><td class="num">102</td><td class="num">36</td></tr>
+<tr data-staff="示例员工乙" data-members="17" data-talk="95" data-matched="31"><td>2</td><td>示例员工乙</td><td class="num">17</td><td class="num">95</td><td class="num">31</td></tr>
+<tr data-staff="示例员工丙" data-members="16" data-talk="88" data-matched="26"><td>3</td><td>示例员工丙</td><td class="num">16</td><td class="num">88</td><td class="num">26</td></tr>
+<tr data-staff="示例员工丁" data-members="15" data-talk="81" data-matched="20"><td>4</td><td>示例员工丁</td><td class="num">15</td><td class="num">81</td><td class="num">20</td></tr>
+<tr data-staff="示例员工戊" data-members="17" data-talk="89" data-matched="13"><td>5</td><td>示例员工戊</td><td class="num">17</td><td class="num">89</td><td class="num">13</td></tr>
+<tr data-staff="示例员工己" data-members="17" data-talk="87" data-matched="8"><td>6</td><td>示例员工己</td><td class="num">17</td><td class="num">87</td><td class="num">8</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 100 家，撮合成功数合计 134 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-3-0" data-drawer="1" data-vs="本季度|全部站点" data-tier="活跃" data-count="34" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 34 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10401" data-level="金卡" data-tier="活跃"><td>M-10401</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10402" data-level="银卡" data-tier="活跃"><td>M-10402</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10403" data-level="普通" data-tier="活跃"><td>M-10403</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10404" data-level="金卡" data-tier="活跃"><td>M-10404</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10405" data-level="银卡" data-tier="活跃"><td>M-10405</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10406" data-level="普通" data-tier="活跃"><td>M-10406</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10407" data-level="金卡" data-tier="活跃"><td>M-10407</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10408" data-level="银卡" data-tier="活跃"><td>M-10408</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-3-1" data-drawer="1" data-vs="本季度|全部站点" data-tier="一般" data-count="33" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 33 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20401" data-level="银卡" data-tier="一般"><td>M-20401</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20402" data-level="普通" data-tier="一般"><td>M-20402</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20403" data-level="金卡" data-tier="一般"><td>M-20403</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20404" data-level="银卡" data-tier="一般"><td>M-20404</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20405" data-level="普通" data-tier="一般"><td>M-20405</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20406" data-level="金卡" data-tier="一般"><td>M-20406</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20407" data-level="银卡" data-tier="一般"><td>M-20407</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20408" data-level="普通" data-tier="一般"><td>M-20408</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-3-2" data-drawer="1" data-vs="本季度|全部站点" data-tier="沉睡" data-count="21" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 21 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30401" data-level="普通" data-tier="沉睡"><td>M-30401</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30402" data-level="金卡" data-tier="沉睡"><td>M-30402</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30403" data-level="银卡" data-tier="沉睡"><td>M-30403</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30404" data-level="普通" data-tier="沉睡"><td>M-30404</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30405" data-level="金卡" data-tier="沉睡"><td>M-30405</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30406" data-level="银卡" data-tier="沉睡"><td>M-30406</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30407" data-level="普通" data-tier="沉睡"><td>M-30407</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30408" data-level="金卡" data-tier="沉睡"><td>M-30408</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-3-3" data-drawer="1" data-vs="本季度|全部站点" data-tier="流失风险" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40401" data-level="金卡" data-tier="流失风险"><td>M-40401</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40402" data-level="银卡" data-tier="流失风险"><td>M-40402</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40403" data-level="普通" data-tier="流失风险"><td>M-40403</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40404" data-level="金卡" data-tier="流失风险"><td>M-40404</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40405" data-level="银卡" data-tier="流失风险"><td>M-40405</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40406" data-level="普通" data-tier="流失风险"><td>M-40406</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40407" data-level="金卡" data-tier="流失风险"><td>M-40407</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40408" data-level="银卡" data-tier="流失风险"><td>M-40408</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="本季度|示例站点甲" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="21" data-prev="19" data-diff="2" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">21<small>家 · 占 32.3%</small></div><div class="mom up" data-mom="1">环比 ▲ +2 家（上月 19 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="21" data-prev="22" data-diff="-1" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">21<small>家 · 占 32.3%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 22 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="13" data-prev="14" data-diff="-1" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">13<small>家 · 占 20.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 14 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="10" data-prev="10" data-diff="0" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">10<small>家 · 占 15.4%</small></div><div class="mom flat" data-mom="1">环比 — +0 家（上月 10 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 65 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="256" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">256</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="193" data-conv="754" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">193</span><span class="cv">75.4%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:75%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="141" data-conv="731" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">141</span><span class="cv">73.1%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="86" data-conv="610" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">86</span><span class="cv">61.0%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:33%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="69"><span class="bn">融资</span><span class="bb" style="width:345px"></span><span class="bv">69（27.0%）</span></div>
+<div class="brow" data-type="采购" data-count="62"><span class="bn">采购</span><span class="bb" style="width:310px"></span><span class="bv">62（24.2%）</span></div>
+<div class="brow" data-type="合作" data-count="51"><span class="bn">合作</span><span class="bb" style="width:255px"></span><span class="bv">51（19.9%）</span></div>
+<div class="brow" data-type="人才" data-count="43"><span class="bn">人才</span><span class="bb" style="width:215px"></span><span class="bv">43（16.8%）</span></div>
+<div class="brow" data-type="场地" data-count="31"><span class="bn">场地</span><span class="bb" style="width:155px"></span><span class="bv">31（12.1%）</span></div>
+</div><div class="hint">合计 256 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="278 人"><td>周活跃用户</td><td class="num">278 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="81.5%"><td>认证用户占比</td><td class="num">81.5%</td><td class="hint">53 / 65 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="79 条"><td>发布动态数</td><td class="num">79 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 28 场 · 报名 1090 人次 · 签到 918 人次 · 签到率 84.2%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="10" data-reg="410" data-checkin="338" data-rate="82.4%" data-coverage="19.0%"><td>沙龙</td><td class="num">10</td><td class="num">410</td><td class="num">338</td><td class="num">82.4%</td><td class="num">19.0%</td></tr>
+<tr data-act="培训" data-sessions="7" data-reg="290" data-checkin="256" data-rate="88.3%" data-coverage="15.0%"><td>培训</td><td class="num">7</td><td class="num">290</td><td class="num">256</td><td class="num">88.3%</td><td class="num">15.0%</td></tr>
+<tr data-act="路演" data-sessions="6" data-reg="220" data-checkin="176" data-rate="80.0%" data-coverage="13.0%"><td>路演</td><td class="num">6</td><td class="num">220</td><td class="num">176</td><td class="num">80.0%</td><td class="num">13.0%</td></tr>
+<tr data-act="私董会" data-sessions="5" data-reg="170" data-checkin="148" data-rate="87.1%" data-coverage="7.0%"><td>私董会</td><td class="num">5</td><td class="num">170</td><td class="num">148</td><td class="num">87.1%</td><td class="num">7.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="12" data-talk="72" data-matched="23"><td>1</td><td>示例员工甲</td><td class="num">12</td><td class="num">72</td><td class="num">23</td></tr>
+<tr data-staff="示例员工乙" data-members="11" data-talk="65" data-matched="20"><td>2</td><td>示例员工乙</td><td class="num">11</td><td class="num">65</td><td class="num">20</td></tr>
+<tr data-staff="示例员工丙" data-members="10" data-talk="58" data-matched="17"><td>3</td><td>示例员工丙</td><td class="num">10</td><td class="num">58</td><td class="num">17</td></tr>
+<tr data-staff="示例员工丁" data-members="10" data-talk="56" data-matched="13"><td>4</td><td>示例员工丁</td><td class="num">10</td><td class="num">56</td><td class="num">13</td></tr>
+<tr data-staff="示例员工戊" data-members="11" data-talk="59" data-matched="8"><td>5</td><td>示例员工戊</td><td class="num">11</td><td class="num">59</td><td class="num">8</td></tr>
+<tr data-staff="示例员工己" data-members="11" data-talk="57" data-matched="5"><td>6</td><td>示例员工己</td><td class="num">11</td><td class="num">57</td><td class="num">5</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 65 家，撮合成功数合计 86 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-4-0" data-drawer="1" data-vs="本季度|示例站点甲" data-tier="活跃" data-count="21" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 21 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10501" data-level="金卡" data-tier="活跃"><td>M-10501</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10502" data-level="银卡" data-tier="活跃"><td>M-10502</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10503" data-level="普通" data-tier="活跃"><td>M-10503</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10504" data-level="金卡" data-tier="活跃"><td>M-10504</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10505" data-level="银卡" data-tier="活跃"><td>M-10505</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10506" data-level="普通" data-tier="活跃"><td>M-10506</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10507" data-level="金卡" data-tier="活跃"><td>M-10507</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10508" data-level="银卡" data-tier="活跃"><td>M-10508</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-4-1" data-drawer="1" data-vs="本季度|示例站点甲" data-tier="一般" data-count="21" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 21 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20501" data-level="银卡" data-tier="一般"><td>M-20501</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20502" data-level="普通" data-tier="一般"><td>M-20502</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20503" data-level="金卡" data-tier="一般"><td>M-20503</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20504" data-level="银卡" data-tier="一般"><td>M-20504</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20505" data-level="普通" data-tier="一般"><td>M-20505</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20506" data-level="金卡" data-tier="一般"><td>M-20506</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20507" data-level="银卡" data-tier="一般"><td>M-20507</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20508" data-level="普通" data-tier="一般"><td>M-20508</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-4-2" data-drawer="1" data-vs="本季度|示例站点甲" data-tier="沉睡" data-count="13" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 13 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30501" data-level="普通" data-tier="沉睡"><td>M-30501</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30502" data-level="金卡" data-tier="沉睡"><td>M-30502</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30503" data-level="银卡" data-tier="沉睡"><td>M-30503</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30504" data-level="普通" data-tier="沉睡"><td>M-30504</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30505" data-level="金卡" data-tier="沉睡"><td>M-30505</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30506" data-level="银卡" data-tier="沉睡"><td>M-30506</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30507" data-level="普通" data-tier="沉睡"><td>M-30507</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30508" data-level="金卡" data-tier="沉睡"><td>M-30508</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-4-3" data-drawer="1" data-vs="本季度|示例站点甲" data-tier="流失风险" data-count="10" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 10 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40501" data-level="金卡" data-tier="流失风险"><td>M-40501</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40502" data-level="银卡" data-tier="流失风险"><td>M-40502</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40503" data-level="普通" data-tier="流失风险"><td>M-40503</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40504" data-level="金卡" data-tier="流失风险"><td>M-40504</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40505" data-level="银卡" data-tier="流失风险"><td>M-40505</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40506" data-level="普通" data-tier="流失风险"><td>M-40506</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40507" data-level="金卡" data-tier="流失风险"><td>M-40507</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40508" data-level="银卡" data-tier="流失风险"><td>M-40508</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="本季度|示例站点乙" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="13" data-prev="11" data-diff="2" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">13<small>家 · 占 37.1%</small></div><div class="mom up" data-mom="1">环比 ▲ +2 家（上月 11 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="13" data-prev="13" data-diff="0" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">13<small>家 · 占 37.1%</small></div><div class="mom flat" data-mom="1">环比 — +0 家（上月 13 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="6" data-prev="7" data-diff="-1" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">6<small>家 · 占 17.1%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 7 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="3" data-prev="4" data-diff="-1" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">3<small>家 · 占 8.6%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 4 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="banner" data-small="1" style="margin-top:12px">样本不足 10 家，环比仅供参考（阈值：任一分层少于 10 家即提示）。</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 35 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="76" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">76</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="58" data-conv="763" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">58</span><span class="cv">76.3%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:76%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="41" data-conv="707" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">41</span><span class="cv">70.7%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:53%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="22" data-conv="537" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">22</span><span class="cv">53.7%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:28%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="20"><span class="bn">融资</span><span class="bb" style="width:100px"></span><span class="bv">20（26.3%）</span></div>
+<div class="brow" data-type="采购" data-count="19"><span class="bn">采购</span><span class="bb" style="width:95px"></span><span class="bv">19（25.0%）</span></div>
+<div class="brow" data-type="合作" data-count="15"><span class="bn">合作</span><span class="bb" style="width:75px"></span><span class="bv">15（19.7%）</span></div>
+<div class="brow" data-type="人才" data-count="13"><span class="bn">人才</span><span class="bb" style="width:65px"></span><span class="bv">13（17.1%）</span></div>
+<div class="brow" data-type="场地" data-count="9"><span class="bn">场地</span><span class="bb" style="width:45px"></span><span class="bv">9（11.8%）</span></div>
+</div><div class="hint">合计 76 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="150 人"><td>周活跃用户</td><td class="num">150 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="80.0%"><td>认证用户占比</td><td class="num">80.0%</td><td class="hint">28 / 35 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="31 条"><td>发布动态数</td><td class="num">31 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 11 场 · 报名 436 人次 · 签到 370 人次 · 签到率 84.9%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="4" data-reg="180" data-checkin="148" data-rate="82.2%" data-coverage="9.0%"><td>沙龙</td><td class="num">4</td><td class="num">180</td><td class="num">148</td><td class="num">82.2%</td><td class="num">9.0%</td></tr>
+<tr data-act="培训" data-sessions="3" data-reg="120" data-checkin="108" data-rate="90.0%" data-coverage="5.0%"><td>培训</td><td class="num">3</td><td class="num">120</td><td class="num">108</td><td class="num">90.0%</td><td class="num">5.0%</td></tr>
+<tr data-act="路演" data-sessions="2" data-reg="72" data-checkin="58" data-rate="80.6%" data-coverage="4.0%"><td>路演</td><td class="num">2</td><td class="num">72</td><td class="num">58</td><td class="num">80.6%</td><td class="num">4.0%</td></tr>
+<tr data-act="私董会" data-sessions="2" data-reg="64" data-checkin="56" data-rate="87.5%" data-coverage="2.0%"><td>私董会</td><td class="num">2</td><td class="num">64</td><td class="num">56</td><td class="num">87.5%</td><td class="num">2.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="6" data-talk="42" data-matched="6"><td>1</td><td>示例员工甲</td><td class="num">6</td><td class="num">42</td><td class="num">6</td></tr>
+<tr data-staff="示例员工乙" data-members="6" data-talk="40" data-matched="5"><td>2</td><td>示例员工乙</td><td class="num">6</td><td class="num">40</td><td class="num">5</td></tr>
+<tr data-staff="示例员工丙" data-members="6" data-talk="38" data-matched="4"><td>3</td><td>示例员工丙</td><td class="num">6</td><td class="num">38</td><td class="num">4</td></tr>
+<tr data-staff="示例员工丁" data-members="5" data-talk="31" data-matched="4"><td>4</td><td>示例员工丁</td><td class="num">5</td><td class="num">31</td><td class="num">4</td></tr>
+<tr data-staff="示例员工戊" data-members="6" data-talk="34" data-matched="2"><td>5</td><td>示例员工戊</td><td class="num">6</td><td class="num">34</td><td class="num">2</td></tr>
+<tr data-staff="示例员工己" data-members="6" data-talk="32" data-matched="1"><td>6</td><td>示例员工己</td><td class="num">6</td><td class="num">32</td><td class="num">1</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 35 家，撮合成功数合计 22 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-5-0" data-drawer="1" data-vs="本季度|示例站点乙" data-tier="活跃" data-count="13" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 13 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10601" data-level="金卡" data-tier="活跃"><td>M-10601</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10602" data-level="银卡" data-tier="活跃"><td>M-10602</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10603" data-level="普通" data-tier="活跃"><td>M-10603</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10604" data-level="金卡" data-tier="活跃"><td>M-10604</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10605" data-level="银卡" data-tier="活跃"><td>M-10605</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10606" data-level="普通" data-tier="活跃"><td>M-10606</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10607" data-level="金卡" data-tier="活跃"><td>M-10607</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10608" data-level="银卡" data-tier="活跃"><td>M-10608</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-5-1" data-drawer="1" data-vs="本季度|示例站点乙" data-tier="一般" data-count="13" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 13 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20601" data-level="银卡" data-tier="一般"><td>M-20601</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20602" data-level="普通" data-tier="一般"><td>M-20602</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20603" data-level="金卡" data-tier="一般"><td>M-20603</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20604" data-level="银卡" data-tier="一般"><td>M-20604</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20605" data-level="普通" data-tier="一般"><td>M-20605</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20606" data-level="金卡" data-tier="一般"><td>M-20606</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20607" data-level="银卡" data-tier="一般"><td>M-20607</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20608" data-level="普通" data-tier="一般"><td>M-20608</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-5-2" data-drawer="1" data-vs="本季度|示例站点乙" data-tier="沉睡" data-count="6" data-shown="6" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 6 家（虚构）；按最近互动时间倒序示例展示前 6 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30601" data-level="普通" data-tier="沉睡"><td>M-30601</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30602" data-level="金卡" data-tier="沉睡"><td>M-30602</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30603" data-level="银卡" data-tier="沉睡"><td>M-30603</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30604" data-level="普通" data-tier="沉睡"><td>M-30604</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30605" data-level="金卡" data-tier="沉睡"><td>M-30605</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30606" data-level="银卡" data-tier="沉睡"><td>M-30606</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-5-3" data-drawer="1" data-vs="本季度|示例站点乙" data-tier="流失风险" data-count="3" data-shown="3" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 3 家（虚构）；按最近互动时间倒序示例展示前 3 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40601" data-level="金卡" data-tier="流失风险"><td>M-40601</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40602" data-level="银卡" data-tier="流失风险"><td>M-40602</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40603" data-level="普通" data-tier="流失风险"><td>M-40603</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="自定义|全部站点" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="31" data-prev="26" data-diff="5" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">31<small>家 · 占 31.0%</small></div><div class="mom up" data-mom="1">环比 ▲ +5 家（上月 26 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="32" data-prev="35" data-diff="-3" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">32<small>家 · 占 32.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -3 家（上月 35 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="22" data-prev="22" data-diff="0" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">22<small>家 · 占 22.0%</small></div><div class="mom flat" data-mom="1">环比 — +0 家（上月 22 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="15" data-prev="17" data-diff="-2" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">15<small>家 · 占 15.0%</small></div><div class="mom down" data-mom="1">环比 ▼ -2 家（上月 17 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 100 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="168" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">168</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="126" data-conv="750" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">126</span><span class="cv">75.0%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:75%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="93" data-conv="738" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">93</span><span class="cv">73.8%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="57" data-conv="613" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">57</span><span class="cv">61.3%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:33%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="45"><span class="bn">融资</span><span class="bb" style="width:225px"></span><span class="bv">45（26.8%）</span></div>
+<div class="brow" data-type="采购" data-count="41"><span class="bn">采购</span><span class="bb" style="width:205px"></span><span class="bv">41（24.4%）</span></div>
+<div class="brow" data-type="合作" data-count="33"><span class="bn">合作</span><span class="bb" style="width:165px"></span><span class="bv">33（19.6%）</span></div>
+<div class="brow" data-type="人才" data-count="28"><span class="bn">人才</span><span class="bb" style="width:140px"></span><span class="bv">28（16.7%）</span></div>
+<div class="brow" data-type="场地" data-count="21"><span class="bn">场地</span><span class="bb" style="width:105px"></span><span class="bv">21（12.5%）</span></div>
+</div><div class="hint">合计 168 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="415 人"><td>周活跃用户</td><td class="num">415 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="79.0%"><td>认证用户占比</td><td class="num">79.0%</td><td class="hint">79 / 100 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="67 条"><td>发布动态数</td><td class="num">67 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 18 场 · 报名 644 人次 · 签到 542 人次 · 签到率 84.2%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="6" data-reg="240" data-checkin="198" data-rate="82.5%" data-coverage="28.0%"><td>沙龙</td><td class="num">6</td><td class="num">240</td><td class="num">198</td><td class="num">82.5%</td><td class="num">28.0%</td></tr>
+<tr data-act="培训" data-sessions="5" data-reg="180" data-checkin="158" data-rate="87.8%" data-coverage="22.0%"><td>培训</td><td class="num">5</td><td class="num">180</td><td class="num">158</td><td class="num">87.8%</td><td class="num">22.0%</td></tr>
+<tr data-act="路演" data-sessions="4" data-reg="128" data-checkin="102" data-rate="79.7%" data-coverage="19.0%"><td>路演</td><td class="num">4</td><td class="num">128</td><td class="num">102</td><td class="num">79.7%</td><td class="num">19.0%</td></tr>
+<tr data-act="私董会" data-sessions="3" data-reg="96" data-checkin="84" data-rate="87.5%" data-coverage="11.0%"><td>私董会</td><td class="num">3</td><td class="num">96</td><td class="num">84</td><td class="num">87.5%</td><td class="num">11.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="18" data-talk="102" data-matched="15"><td>1</td><td>示例员工甲</td><td class="num">18</td><td class="num">102</td><td class="num">15</td></tr>
+<tr data-staff="示例员工乙" data-members="17" data-talk="95" data-matched="13"><td>2</td><td>示例员工乙</td><td class="num">17</td><td class="num">95</td><td class="num">13</td></tr>
+<tr data-staff="示例员工丙" data-members="16" data-talk="88" data-matched="11"><td>3</td><td>示例员工丙</td><td class="num">16</td><td class="num">88</td><td class="num">11</td></tr>
+<tr data-staff="示例员工丁" data-members="15" data-talk="81" data-matched="9"><td>4</td><td>示例员工丁</td><td class="num">15</td><td class="num">81</td><td class="num">9</td></tr>
+<tr data-staff="示例员工戊" data-members="17" data-talk="89" data-matched="6"><td>5</td><td>示例员工戊</td><td class="num">17</td><td class="num">89</td><td class="num">6</td></tr>
+<tr data-staff="示例员工己" data-members="17" data-talk="87" data-matched="3"><td>6</td><td>示例员工己</td><td class="num">17</td><td class="num">87</td><td class="num">3</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 100 家，撮合成功数合计 57 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-6-0" data-drawer="1" data-vs="自定义|全部站点" data-tier="活跃" data-count="31" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 31 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10701" data-level="金卡" data-tier="活跃"><td>M-10701</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10702" data-level="银卡" data-tier="活跃"><td>M-10702</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10703" data-level="普通" data-tier="活跃"><td>M-10703</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10704" data-level="金卡" data-tier="活跃"><td>M-10704</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10705" data-level="银卡" data-tier="活跃"><td>M-10705</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10706" data-level="普通" data-tier="活跃"><td>M-10706</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10707" data-level="金卡" data-tier="活跃"><td>M-10707</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10708" data-level="银卡" data-tier="活跃"><td>M-10708</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-6-1" data-drawer="1" data-vs="自定义|全部站点" data-tier="一般" data-count="32" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 32 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20701" data-level="银卡" data-tier="一般"><td>M-20701</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20702" data-level="普通" data-tier="一般"><td>M-20702</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20703" data-level="金卡" data-tier="一般"><td>M-20703</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20704" data-level="银卡" data-tier="一般"><td>M-20704</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20705" data-level="普通" data-tier="一般"><td>M-20705</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20706" data-level="金卡" data-tier="一般"><td>M-20706</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20707" data-level="银卡" data-tier="一般"><td>M-20707</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20708" data-level="普通" data-tier="一般"><td>M-20708</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-6-2" data-drawer="1" data-vs="自定义|全部站点" data-tier="沉睡" data-count="22" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 22 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30701" data-level="普通" data-tier="沉睡"><td>M-30701</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30702" data-level="金卡" data-tier="沉睡"><td>M-30702</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30703" data-level="银卡" data-tier="沉睡"><td>M-30703</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30704" data-level="普通" data-tier="沉睡"><td>M-30704</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30705" data-level="金卡" data-tier="沉睡"><td>M-30705</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30706" data-level="银卡" data-tier="沉睡"><td>M-30706</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30707" data-level="普通" data-tier="沉睡"><td>M-30707</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30708" data-level="金卡" data-tier="沉睡"><td>M-30708</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-6-3" data-drawer="1" data-vs="自定义|全部站点" data-tier="流失风险" data-count="15" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 15 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40701" data-level="金卡" data-tier="流失风险"><td>M-40701</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40702" data-level="银卡" data-tier="流失风险"><td>M-40702</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40703" data-level="普通" data-tier="流失风险"><td>M-40703</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40704" data-level="金卡" data-tier="流失风险"><td>M-40704</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40705" data-level="银卡" data-tier="流失风险"><td>M-40705</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40706" data-level="普通" data-tier="流失风险"><td>M-40706</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40707" data-level="金卡" data-tier="流失风险"><td>M-40707</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40708" data-level="银卡" data-tier="流失风险"><td>M-40708</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="自定义|示例站点甲" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="19" data-prev="16" data-diff="3" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">19<small>家 · 占 29.2%</small></div><div class="mom up" data-mom="1">环比 ▲ +3 家（上月 16 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="20" data-prev="22" data-diff="-2" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">20<small>家 · 占 30.8%</small></div><div class="mom down" data-mom="1">环比 ▼ -2 家（上月 22 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="14" data-prev="13" data-diff="1" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">14<small>家 · 占 21.5%</small></div><div class="mom up" data-mom="1">环比 ▲ +1 家（上月 13 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="12" data-prev="14" data-diff="-2" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">12<small>家 · 占 18.5%</small></div><div class="mom down" data-mom="1">环比 ▼ -2 家（上月 14 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 65 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="109" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">109</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="82" data-conv="752" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">82</span><span class="cv">75.2%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:75%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="60" data-conv="732" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">60</span><span class="cv">73.2%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="37" data-conv="617" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">37</span><span class="cv">61.7%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:33%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="29"><span class="bn">融资</span><span class="bb" style="width:145px"></span><span class="bv">29（26.6%）</span></div>
+<div class="brow" data-type="采购" data-count="27"><span class="bn">采购</span><span class="bb" style="width:135px"></span><span class="bv">27（24.8%）</span></div>
+<div class="brow" data-type="合作" data-count="22"><span class="bn">合作</span><span class="bb" style="width:110px"></span><span class="bv">22（20.2%）</span></div>
+<div class="brow" data-type="人才" data-count="18"><span class="bn">人才</span><span class="bb" style="width:90px"></span><span class="bv">18（16.5%）</span></div>
+<div class="brow" data-type="场地" data-count="13"><span class="bn">场地</span><span class="bb" style="width:65px"></span><span class="bv">13（11.9%）</span></div>
+</div><div class="hint">合计 109 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="270 人"><td>周活跃用户</td><td class="num">270 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="80.0%"><td>认证用户占比</td><td class="num">80.0%</td><td class="hint">52 / 65 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="44 条"><td>发布动态数</td><td class="num">44 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 13 场 · 报名 460 人次 · 签到 389 人次 · 签到率 84.6%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="4" data-reg="160" data-checkin="132" data-rate="82.5%" data-coverage="19.0%"><td>沙龙</td><td class="num">4</td><td class="num">160</td><td class="num">132</td><td class="num">82.5%</td><td class="num">19.0%</td></tr>
+<tr data-act="培训" data-sessions="4" data-reg="140" data-checkin="124" data-rate="88.6%" data-coverage="15.0%"><td>培训</td><td class="num">4</td><td class="num">140</td><td class="num">124</td><td class="num">88.6%</td><td class="num">15.0%</td></tr>
+<tr data-act="路演" data-sessions="3" data-reg="96" data-checkin="77" data-rate="80.2%" data-coverage="13.0%"><td>路演</td><td class="num">3</td><td class="num">96</td><td class="num">77</td><td class="num">80.2%</td><td class="num">13.0%</td></tr>
+<tr data-act="私董会" data-sessions="2" data-reg="64" data-checkin="56" data-rate="87.5%" data-coverage="7.0%"><td>私董会</td><td class="num">2</td><td class="num">64</td><td class="num">56</td><td class="num">87.5%</td><td class="num">7.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="12" data-talk="72" data-matched="10"><td>1</td><td>示例员工甲</td><td class="num">12</td><td class="num">72</td><td class="num">10</td></tr>
+<tr data-staff="示例员工乙" data-members="11" data-talk="65" data-matched="8"><td>2</td><td>示例员工乙</td><td class="num">11</td><td class="num">65</td><td class="num">8</td></tr>
+<tr data-staff="示例员工丙" data-members="10" data-talk="58" data-matched="7"><td>3</td><td>示例员工丙</td><td class="num">10</td><td class="num">58</td><td class="num">7</td></tr>
+<tr data-staff="示例员工丁" data-members="10" data-talk="56" data-matched="6"><td>4</td><td>示例员工丁</td><td class="num">10</td><td class="num">56</td><td class="num">6</td></tr>
+<tr data-staff="示例员工戊" data-members="11" data-talk="59" data-matched="4"><td>5</td><td>示例员工戊</td><td class="num">11</td><td class="num">59</td><td class="num">4</td></tr>
+<tr data-staff="示例员工己" data-members="11" data-talk="57" data-matched="2"><td>6</td><td>示例员工己</td><td class="num">11</td><td class="num">57</td><td class="num">2</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 65 家，撮合成功数合计 37 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-7-0" data-drawer="1" data-vs="自定义|示例站点甲" data-tier="活跃" data-count="19" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 19 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10801" data-level="金卡" data-tier="活跃"><td>M-10801</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10802" data-level="银卡" data-tier="活跃"><td>M-10802</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10803" data-level="普通" data-tier="活跃"><td>M-10803</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10804" data-level="金卡" data-tier="活跃"><td>M-10804</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10805" data-level="银卡" data-tier="活跃"><td>M-10805</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10806" data-level="普通" data-tier="活跃"><td>M-10806</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10807" data-level="金卡" data-tier="活跃"><td>M-10807</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10808" data-level="银卡" data-tier="活跃"><td>M-10808</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-7-1" data-drawer="1" data-vs="自定义|示例站点甲" data-tier="一般" data-count="20" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 20 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20801" data-level="银卡" data-tier="一般"><td>M-20801</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20802" data-level="普通" data-tier="一般"><td>M-20802</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20803" data-level="金卡" data-tier="一般"><td>M-20803</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20804" data-level="银卡" data-tier="一般"><td>M-20804</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20805" data-level="普通" data-tier="一般"><td>M-20805</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20806" data-level="金卡" data-tier="一般"><td>M-20806</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20807" data-level="银卡" data-tier="一般"><td>M-20807</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20808" data-level="普通" data-tier="一般"><td>M-20808</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-7-2" data-drawer="1" data-vs="自定义|示例站点甲" data-tier="沉睡" data-count="14" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 14 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30801" data-level="普通" data-tier="沉睡"><td>M-30801</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30802" data-level="金卡" data-tier="沉睡"><td>M-30802</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30803" data-level="银卡" data-tier="沉睡"><td>M-30803</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30804" data-level="普通" data-tier="沉睡"><td>M-30804</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30805" data-level="金卡" data-tier="沉睡"><td>M-30805</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30806" data-level="银卡" data-tier="沉睡"><td>M-30806</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30807" data-level="普通" data-tier="沉睡"><td>M-30807</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30808" data-level="金卡" data-tier="沉睡"><td>M-30808</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-7-3" data-drawer="1" data-vs="自定义|示例站点甲" data-tier="流失风险" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40801" data-level="金卡" data-tier="流失风险"><td>M-40801</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40802" data-level="银卡" data-tier="流失风险"><td>M-40802</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40803" data-level="普通" data-tier="流失风险"><td>M-40803</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40804" data-level="金卡" data-tier="流失风险"><td>M-40804</td><td>菱湖示例旅游有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40805" data-level="银卡" data-tier="流失风险"><td>M-40805</td><td>矾山示例环保有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40806" data-level="普通" data-tier="流失风险"><td>M-40806</td><td>柳市示例检测有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40807" data-level="金卡" data-tier="流失风险"><td>M-40807</td><td>橘乡示例软件有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40808" data-level="银卡" data-tier="流失风险"><td>M-40808</td><td>竹海示例园林有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="view" data-vs="自定义|示例站点乙" hidden>
+<div class="wrap"><div class="grid">
+<div class="panel wide" data-tiers="1"><h3>会员活跃分层</h3>
+<div class="tiers">
+<div class="tcard" data-tier="活跃" data-count="12" data-prev="10" data-diff="2" data-idx="0" onclick="openDrill('活跃')"><div class="nm">活跃</div><div class="n">12<small>家 · 占 34.3%</small></div><div class="mom up" data-mom="1">环比 ▲ +2 家（上月 10 家）</div><div class="rl">判定阈值：互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次</div><span class="q" title="互动 ≥ 8 次 且 活动 ≥ 2 场 且 小程序登录 ≥ 10 次">?</span></div>
+<div class="tcard" data-tier="一般" data-count="12" data-prev="13" data-diff="-1" data-idx="1" onclick="openDrill('一般')"><div class="nm">一般</div><div class="n">12<small>家 · 占 34.3%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 13 家）</div><div class="rl">判定阈值：互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）</div><span class="q" title="互动 3~7 次 且（活动 ≥ 1 场 或 登录 ≥ 4 次）">?</span></div>
+<div class="tcard" data-tier="沉睡" data-count="8" data-prev="8" data-diff="0" data-idx="2" onclick="openDrill('沉睡')"><div class="nm">沉睡</div><div class="n">8<small>家 · 占 22.9%</small></div><div class="mom flat" data-mom="1">环比 — +0 家（上月 8 家）</div><div class="rl">判定阈值：互动 1~2 次 且 活动 0 场 且 登录 1~3 次</div><span class="q" title="互动 1~2 次 且 活动 0 场 且 登录 1~3 次">?</span></div>
+<div class="tcard" data-tier="流失风险" data-count="3" data-prev="4" data-diff="-1" data-idx="3" onclick="openDrill('流失风险')"><div class="nm">流失风险</div><div class="n">3<small>家 · 占 8.6%</small></div><div class="mom down" data-mom="1">环比 ▼ -1 家（上月 4 家）</div><div class="rl">判定阈值：互动 0 次 且 登录 0 次（连续 60 天无任何互动）</div><span class="q" title="互动 0 次 且 登录 0 次（连续 60 天无任何互动）">?</span></div>
+</div>
+<div class="banner" data-small="1" style="margin-top:12px">样本不足 10 家，环比仅供参考（阈值：任一分层少于 10 家即提示）。</div>
+<div class="hint">点击任一分层打开该层企业清单；分层阈值按近 30 天互动次数、活动参与场次与小程序登录次数三项综合判定（阈值均为虚构值）。合计 35 家。</div>
+</div>
+<div class="panel" data-funnel="1" data-nodes="4"><h3>资源对接漏斗</h3>
+<div class="fstage" data-node="发起" data-count="38" data-conv="1000" data-days="0.0"><span class="nm">发起</span><span class="cnt">38</span><span class="cv">100.0%</span><span class="dw">平均撮合 0.0 天</span><span class="bar" style="width:100%"></span><span class="q" title="发起 = 会员在本月首次提交对接需求">?</span></div>
+<div class="fstage" data-node="员工审核通过" data-count="29" data-conv="763" data-days="1.2"><span class="nm">员工审核通过</span><span class="cnt">29</span><span class="cv">76.3%</span><span class="dw">平均撮合 1.2 天</span><span class="bar" style="width:76%"></span><span class="q" title="员工审核通过 = 服务经理确认需求真实且要素齐全">?</span></div>
+<div class="fstage" data-node="对方确认" data-count="21" data-conv="724" data-days="2.4"><span class="nm">对方确认</span><span class="cnt">21</span><span class="cv">72.4%</span><span class="dw">平均撮合 2.4 天</span><span class="bar" style="width:55%"></span><span class="q" title="对方确认 = 被对接方在 5 个工作日内答复可谈">?</span></div>
+<div class="fstage" data-node="撮合成功" data-count="13" data-conv="619" data-days="8.6"><span class="nm">撮合成功</span><span class="cnt">13</span><span class="cv">61.9%</span><span class="dw">平均撮合 8.6 天</span><span class="bar" style="width:34%"></span><span class="q" title="撮合成功 = 双方完成首次正式会面并登记结果">?</span></div>
+<div class="hint">发起 → 员工审核通过 → 对方确认 → 撮合成功；转化率 = 本节点 ÷ 上一节点，保留 1 位小数；首节点以自身为分母，恒 100.0%。</div></div>
+<div class="panel" data-demand="1"><h3>对接需求类型分布</h3><div class="bars">
+<div class="brow" data-type="融资" data-count="10"><span class="bn">融资</span><span class="bb" style="width:50px"></span><span class="bv">10（26.3%）</span></div>
+<div class="brow" data-type="采购" data-count="9"><span class="bn">采购</span><span class="bb" style="width:45px"></span><span class="bv">9（23.7%）</span></div>
+<div class="brow" data-type="合作" data-count="8"><span class="bn">合作</span><span class="bb" style="width:40px"></span><span class="bv">8（21.1%）</span></div>
+<div class="brow" data-type="人才" data-count="6"><span class="bn">人才</span><span class="bb" style="width:30px"></span><span class="bv">6（15.8%）</span></div>
+<div class="brow" data-type="场地" data-count="5"><span class="bn">场地</span><span class="bb" style="width:25px"></span><span class="bv">5（13.2%）</span></div>
+</div><div class="hint">合计 38 条，等于漏斗首节点「发起」数量。</div></div>
+<div class="panel" data-mini="1"><h3>小程序使用</h3>
+<table><thead><tr><th>指标</th><th class="num">数值</th><th>口径</th></tr></thead><tbody>
+<tr data-minirow="0" data-metric="周活跃用户" data-value="146 人"><td>周活跃用户</td><td class="num">146 人</td><td class="hint">近 7 天至少登录 1 次</td></tr>
+<tr data-minirow="1" data-metric="认证用户占比" data-value="77.1%"><td>认证用户占比</td><td class="num">77.1%</td><td class="hint">27 / 35 家已认证</td></tr>
+<tr data-minirow="2" data-metric="发布动态数" data-value="24 条"><td>发布动态数</td><td class="num">24 条</td><td class="hint">本月会员发布的动态总数</td></tr>
+</tbody></table></div>
+<div class="panel wide" data-activity="1"><h3>活动成效</h3>
+<div class="hint" data-acttotal="1" style="margin-bottom:8px">合计 6 场 · 报名 216 人次 · 签到 182 人次 · 签到率 84.3%</div>
+<table><thead><tr><th>活动类型</th><th class="num">场次</th><th class="num">报名人次</th><th class="num">签到人次</th><th class="num">签到率</th><th class="num">会员参与覆盖率</th></tr></thead><tbody>
+<tr data-act="沙龙" data-sessions="2" data-reg="80" data-checkin="66" data-rate="82.5%" data-coverage="9.0%"><td>沙龙</td><td class="num">2</td><td class="num">80</td><td class="num">66</td><td class="num">82.5%</td><td class="num">9.0%</td></tr>
+<tr data-act="培训" data-sessions="2" data-reg="72" data-checkin="62" data-rate="86.1%" data-coverage="5.0%"><td>培训</td><td class="num">2</td><td class="num">72</td><td class="num">62</td><td class="num">86.1%</td><td class="num">5.0%</td></tr>
+<tr data-act="路演" data-sessions="1" data-reg="32" data-checkin="26" data-rate="81.3%" data-coverage="4.0%"><td>路演</td><td class="num">1</td><td class="num">32</td><td class="num">26</td><td class="num">81.3%</td><td class="num">4.0%</td></tr>
+<tr data-act="私董会" data-sessions="1" data-reg="32" data-checkin="28" data-rate="87.5%" data-coverage="2.0%"><td>私董会</td><td class="num">1</td><td class="num">32</td><td class="num">28</td><td class="num">87.5%</td><td class="num">2.0%</td></tr>
+</tbody></table><div class="hint">签到率 = 签到人次 ÷ 报名人次；覆盖率 = 参与该类型活动的会员企业数 ÷ 会员总数。</div></div>
+<div class="panel wide" data-block="staff"><h3>员工服务排行</h3>
+<table><thead><tr><th>排名</th><th>负责员工</th><th class="num">负责会员数</th><th class="num">本月互动次数</th><th class="num">撮合成功数</th></tr></thead><tbody>
+<tr data-staff="示例员工甲" data-members="6" data-talk="42" data-matched="4"><td>1</td><td>示例员工甲</td><td class="num">6</td><td class="num">42</td><td class="num">4</td></tr>
+<tr data-staff="示例员工乙" data-members="6" data-talk="40" data-matched="3"><td>2</td><td>示例员工乙</td><td class="num">6</td><td class="num">40</td><td class="num">3</td></tr>
+<tr data-staff="示例员工丙" data-members="6" data-talk="38" data-matched="2"><td>3</td><td>示例员工丙</td><td class="num">6</td><td class="num">38</td><td class="num">2</td></tr>
+<tr data-staff="示例员工丁" data-members="5" data-talk="31" data-matched="2"><td>4</td><td>示例员工丁</td><td class="num">5</td><td class="num">31</td><td class="num">2</td></tr>
+<tr data-staff="示例员工戊" data-members="6" data-talk="34" data-matched="1"><td>5</td><td>示例员工戊</td><td class="num">6</td><td class="num">34</td><td class="num">1</td></tr>
+<tr data-staff="示例员工己" data-members="6" data-talk="32" data-matched="1"><td>6</td><td>示例员工己</td><td class="num">6</td><td class="num">32</td><td class="num">1</td></tr>
+</tbody></table><div class="hint">按撮合成功数降序；负责会员数合计 35 家，撮合成功数合计 13 次（等于漏斗末节点）。</div></div>
+</div></div>
+<div class="drawer" id="drill-8-0" data-drawer="1" data-vs="自定义|示例站点乙" data-tier="活跃" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>活跃 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-10901" data-level="金卡" data-tier="活跃"><td>M-10901</td><td>蓝湾示例文创有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10902" data-level="银卡" data-tier="活跃"><td>M-10902</td><td>青禾示例智造有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10903" data-level="普通" data-tier="活跃"><td>M-10903</td><td>叁木示例商贸有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10904" data-level="金卡" data-tier="活跃"><td>M-10904</td><td>云栖示例科技有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10905" data-level="银卡" data-tier="活跃"><td>M-10905</td><td>合川示例咨询有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10906" data-level="普通" data-tier="活跃"><td>M-10906</td><td>澜山示例供应链有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10907" data-level="金卡" data-tier="活跃"><td>M-10907</td><td>星野示例传媒有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-10908" data-level="银卡" data-tier="活跃"><td>M-10908</td><td>朴石示例设计有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-8-1" data-drawer="1" data-vs="自定义|示例站点乙" data-tier="一般" data-count="12" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>一般 层企业清单</h3>
+<div class="hint">本层共 12 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-20901" data-level="银卡" data-tier="一般"><td>M-20901</td><td>临溪示例供应链有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20902" data-level="普通" data-tier="一般"><td>M-20902</td><td>东隅示例传媒有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20903" data-level="金卡" data-tier="一般"><td>M-20903</td><td>白鹭示例设计有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20904" data-level="银卡" data-tier="一般"><td>M-20904</td><td>鹿鸣示例物流有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20905" data-level="普通" data-tier="一般"><td>M-20905</td><td>嵩屿示例教育有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20906" data-level="金卡" data-tier="一般"><td>M-20906</td><td>南屏示例餐饮有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20907" data-level="银卡" data-tier="一般"><td>M-20907</td><td>鹭洲示例医疗有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-20908" data-level="普通" data-tier="一般"><td>M-20908</td><td>禾丰示例建材有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-8-2" data-drawer="1" data-vs="自定义|示例站点乙" data-tier="沉睡" data-count="8" data-shown="8" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>沉睡 层企业清单</h3>
+<div class="hint">本层共 8 家（虚构）；按最近互动时间倒序示例展示前 8 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-30901" data-level="普通" data-tier="沉睡"><td>M-30901</td><td>汀州示例餐饮有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30902" data-level="金卡" data-tier="沉睡"><td>M-30902</td><td>梧川示例医疗有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30903" data-level="银卡" data-tier="沉睡"><td>M-30903</td><td>岚谷示例建材有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30904" data-level="普通" data-tier="沉睡"><td>M-30904</td><td>松阳示例服饰有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 09:15</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30905" data-level="金卡" data-tier="沉睡"><td>M-30905</td><td>澄江示例能源有限公司</td><td>金卡</td><td>示例员工甲</td><td>2026-03-03 17:30</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30906" data-level="银卡" data-tier="沉睡"><td>M-30906</td><td>笔架示例农业有限公司</td><td>银卡</td><td>示例员工乙</td><td>2026-03-03 11:50</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30907" data-level="普通" data-tier="沉睡"><td>M-30907</td><td>栖霞示例印刷有限公司</td><td>普通</td><td>示例员工丙</td><td>2026-03-04 15:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-30908" data-level="金卡" data-tier="沉睡"><td>M-30908</td><td>砚池示例机械有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-04 09:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+<div class="drawer" id="drill-8-3" data-drawer="1" data-vs="自定义|示例站点乙" data-tier="流失风险" data-count="3" data-shown="3" hidden>
+<span class="close" onclick="closeDrill()">✕</span>
+<h3>流失风险 层企业清单</h3>
+<div class="hint">本层共 3 家（虚构）；按最近互动时间倒序示例展示前 3 家。点击「打开会员 360」跳转占位页。</div>
+<table><thead><tr><th>会员编号</th><th>企业名称</th><th>等级</th><th>负责员工</th><th>最近互动时间</th><th>会员 360</th></tr></thead><tbody>
+<tr data-member="M-40901" data-level="金卡" data-tier="流失风险"><td>M-40901</td><td>石渠示例农业有限公司</td><td>金卡</td><td>示例员工丁</td><td>2026-03-01 14:20</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40902" data-level="银卡" data-tier="流失风险"><td>M-40902</td><td>鹤鸣示例印刷有限公司</td><td>银卡</td><td>示例员工戊</td><td>2026-03-01 10:05</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+<tr data-member="M-40903" data-level="普通" data-tier="流失风险"><td>M-40903</td><td>雁荡示例机械有限公司</td><td>普通</td><td>示例员工己</td><td>2026-03-02 16:40</td><td><a class="link" href="f_placeholder.html" data-jump="member360">打开会员 360</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section id="statebox" hidden>
+<div class="wrap">
+<div data-statewrap="small" hidden>
+<div class="panel" data-state="small">
+<div class="state"><div class="big">⚠️</div><div class="t">样本不足 10 家，环比仅供参考</div><div class="hint">当前筛选条件下任一分层少于 10 家（示例站点乙的「流失风险」为 4 家），环比与覆盖率波动较大。</div>
+<div style="margin-top:14px" class="hint">阈值：任一分层少于 10 家即提示。</div>
+</div></div>
+</div>
+<div data-statewrap="nomodule" hidden>
+<div class="panel" data-state="nomodule">
+<div class="state"><div class="big">🗂</div><div class="t">本模块暂无数据（小程序使用）</div><div class="hint">小程序埋点数据尚未回传（虚构）；分层、漏斗、活动、员工四个模块照常渲染。</div>
+</div></div>
+</div>
+<div data-statewrap="error" hidden>
+<div class="panel" data-state="error">
+<div class="state"><div class="big">⛔</div><div class="t">加载失败</div><div class="hint">驾驶舱数据加载失败：接口返回 500（虚构）。请稍后重试或联系管理员。</div>
+<div style="margin-top:14px"><span class="seg"><span class="on" data-retry="1">重试</span></span></div>
+</div></div>
+</div>
+<div data-statewrap="loading" hidden>
+<div class="panel" data-state="loading">
+<div class="state"><div class="big">⏳</div><div class="t">加载中</div><div class="hint">正在计算分层、漏斗与活动成效…</div>
+</div></div>
+</div>
+</div></section>
+<div class="wrap"><div class="hint">可选视图：?view=本月|全部站点、?view=本月|示例站点甲、?view=本月|示例站点乙、?view=本季度|全部站点、?view=本季度|示例站点甲、?view=本季度|示例站点乙、?view=自定义|全部站点、?view=自定义|示例站点甲、?view=自定义|示例站点乙；状态画板：?state=small｜nomodule｜error｜loading；直接打开某层清单：?open=活跃（本页同时提供独立文件 f_placeholder.html 与 state_*.html，双击即可打开）。</div></div>
+<script>window.__DATA__ = {"r": "本月", "s": "全部站点"};</script>
 <script>
 
-function openDrill(t){var all=document.querySelectorAll('[data-drawer="1"]');
-for(var i=0;i<all.length;i++){all[i].hidden=(all[i].getAttribute('data-tier')!==t);}}
-function closeDrill(){var all=document.querySelectorAll('[data-drawer="1"]');
-for(var i=0;i<all.length;i++){all[i].hidden=true;}}
-document.addEventListener('click',function(e){
-var t=e.target.closest('[data-time],[data-site]');
-if(t&&t.parentElement&&t.parentElement.dataset.seg){
-t.parentElement.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});
-t.classList.add('on');}});
+var CUR = {r: "本月", s: "全部站点"};
+function keyOf(r, s){ return r + "|" + s; }
+function applyView(){
+  var k = keyOf(CUR.r, CUR.s);
+  var vs = document.querySelectorAll('.view');
+  for (var i = 0; i < vs.length; i++){ vs[i].hidden = (vs[i].getAttribute('data-vs') !== k); }
+  var box = document.getElementById('statebox');
+  if (box) { box.hidden = (location.search.indexOf('state=') < 0); }
+}
+function openDrill(t){
+  var k = keyOf(CUR.r, CUR.s);
+  var all = document.querySelectorAll('[data-drawer="1"]');
+  for (var i = 0; i < all.length; i++){
+    all[i].hidden = !(all[i].getAttribute('data-vs') === k
+                      && all[i].getAttribute('data-tier') === t);
+  }
+  if (anyDrillOpen()) { document.body.classList.add('drawer-open'); }
+}
+function closeDrill(){
+  var all = document.querySelectorAll('[data-drawer="1"]');
+  for (var i = 0; i < all.length; i++){ all[i].hidden = true; }
+  document.body.classList.remove('drawer-open');
+}
+function anyDrillOpen(){
+  var all = document.querySelectorAll('[data-drawer="1"]');
+  for (var i = 0; i < all.length; i++){ if (!all[i].hidden) { return true; } }
+  return false;
+}
+function showState(v){
+  var box = document.getElementById('statebox');
+  if (!box) { return; }
+  box.hidden = false;
+  var ws = box.querySelectorAll('[data-statewrap]');
+  for (var w = 0; w < ws.length; w++){
+    ws[w].hidden = (ws[w].getAttribute('data-statewrap') !== v);
+  }
+  var cs = box.querySelectorAll('[data-state]');
+  for (var j = 0; j < cs.length; j++){
+    cs[j].hidden = (cs[j].getAttribute('data-state') !== v);
+  }
+}
+function markSeg(el){
+  var p = el.parentElement;
+  var kids = p.querySelectorAll('span');
+  for (var i = 0; i < kids.length; i++){ kids[i].classList.remove('on'); }
+  el.classList.add('on');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('[data-drawer]') && !e.target.closest('.tcard')
+      && !e.target.closest('[data-time]') && !e.target.closest('[data-site]')){
+    if (anyDrillOpen()) { closeDrill(); }
+  }
+  var t = e.target.closest('[data-time],[data-site]');
+  if (!t || !t.parentElement || !t.parentElement.dataset.seg) { return; }
+  markSeg(t);
+  if (t.hasAttribute('data-time')) { CUR.r = t.getAttribute('data-time'); }
+  if (t.hasAttribute('data-site')) { CUR.s = t.getAttribute('data-site'); }
+  closeDrill();
+  applyView();
+});
+(function init(){
+  // ★ 帧自带的初始视图：main/quarter/custom/siteb/drill 这几帧靠它决定首屏显示哪一组。
+  //   少了这一步，init 会一律按「本月|全部站点」处理，5 张截图拍出来就是同一画面
+  //   （实测 01~04 与 08 的 PNG 字节完全相同，正是这个缺陷）。
+  var D = window.__DATA__ || {};
+  if (D.r) { CUR.r = D.r; }
+  if (D.s) { CUR.s = D.s; }
+  if (D.state) { showState(D.state); }
+  if (D.open) { openDrill(D.open); }
+  var q = location.search.replace(/^\?/, '');
+  var parts = q ? q.split('&') : [];
+  for (var i = 0; i < parts.length; i++){
+    var kv = parts[i].split('=');
+    var k = decodeURIComponent(kv[0] || ''), v = decodeURIComponent(kv[1] || '');
+    if (k === 'view' && v.indexOf('|') > 0) { var ab = v.split('|'); CUR.r = ab[0]; CUR.s = ab[1]; }
+    if (k === 'open') { openDrill(v); }
+    if (k === 'state') { showState(v); }
+  }
+  applyView();
+  var ts = document.querySelectorAll('[data-time]'), ss = document.querySelectorAll('[data-site]');
+  for (var a = 0; a < ts.length; a++){ ts[a].classList.toggle('on', ts[a].getAttribute('data-time') === CUR.r); }
+  for (var b = 0; b < ss.length; b++){ ss[b].classList.toggle('on', ss[b].getAttribute('data-site') === CUR.s); }
+  if (typeof window.__initOpen === 'string') { openDrill(window.__initOpen); }
+})();
 
 </script>
 </body></html>

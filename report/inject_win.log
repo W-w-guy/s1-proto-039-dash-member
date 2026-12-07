@@ -1,0 +1,17 @@
+# tools/inject.py @ win  (rc=0)
+[ OK ] 原件必须全绿 rc=0 SUMMARY 52/52 PASS
+[CAUGHT] I01 [AC1] 默认视图四层家数合计改成 99（不再是全集） -> 测试正确地变红了 ['gen 阶段即失败', "[FAIL] 视图数据不自洽：['本月/全部站点 分层合计 99 ≠ 100', '本月/全部站点 环比之和 -1 ≠ 0']"]
+[CAUGHT] I02 [AC1] 四层阈值说明换成同一句话（口径不可辨） -> 测试正确地变红了 SUMMARY 50/52 PASS
+[CAUGHT] I03 [AC2] 平均撮合天数只留数字、不带口径文案 -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I04 [AC2] 首节点转化率不再以自身为分母 -> 测试正确地变红了 SUMMARY 50/52 PASS
+[CAUGHT] I05 [AC3] 只渲染活跃层抽屉（点其它三层无清单） -> 测试正确地变红了 SUMMARY 45/52 PASS
+[CAUGHT] I05b [AC3] 四层抽屉共用活跃层那份清单 -> 测试正确地变红了 SUMMARY 49/52 PASS
+[CAUGHT] I05c [AC3] 切换函数改成「全部显示」、不按层派发 -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I06 [AC3] 占位页链接指向不存在的文件 -> 测试正确地变红了 SUMMARY 50/52 PASS
+[CAUGHT] I07 [AC4] 模块无数据帧把其余模块也清空 -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I08 [AC4] 样本不足提示写死 5 家（与阈值 10 不符） -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I09 [范围] 员工撮合成功数与漏斗末节点脱钩 -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I10 [范围] 活动成效只渲染一类 -> 测试正确地变红了 SUMMARY 51/52 PASS
+[CAUGHT] I11 [范围] 九组视图被裁成一组（切换后数据不变） -> 测试正确地变红了 SUMMARY 44/52 PASS
+交付树只读校验：OK 未改动
+INJECT PASS（抓到 13/13，未抓 0，注入失效 0）

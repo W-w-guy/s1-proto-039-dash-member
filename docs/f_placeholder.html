@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理驾驶舱 · 会员与对接（虚构数据）</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+background:#f5f6f8;color:#1f2329}
+.top{background:#fff;border-bottom:1px solid #e5e6eb;padding:12px 20px;display:flex;
+gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.top h1{margin:0;font-size:17px}.tag{color:#8a8f99;font-size:12px}
+.seg{display:inline-flex;border:1px solid #d9dbe0;border-radius:4px;overflow:hidden}
+.seg span{padding:6px 14px;font-size:13px;border-right:1px solid #d9dbe0;background:#fff;cursor:pointer}
+.seg span:last-child{border-right:0}
+.seg span.on{background:#0052d9;color:#fff;font-weight:600}
+.wrap{padding:16px 20px;max-width:1240px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:#fff;border:1px solid #e5e6eb;border-radius:6px;padding:14px 16px}
+.panel.wide{grid-column:1 / -1}
+.panel h3{margin:0 0 12px;font-size:15px}
+.hint{color:#8a8f99;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #e5e6eb;padding:7px 9px;text-align:left;vertical-align:middle}
+th{background:#f7f8fa;font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tcard{border:1px solid #e5e6eb;border-radius:6px;padding:12px 14px;cursor:pointer;background:#fafbfc}
+.tcard:hover{border-color:#0052d9;background:#f2f7ff}
+.tcard .nm{font-weight:700;font-size:15px;margin-bottom:4px}
+.tcard .n{font-size:26px;font-weight:700;color:#0052d9;font-variant-numeric:tabular-nums}
+.tcard .n small{font-size:12px;color:#8a8f99;font-weight:400;margin-left:4px}
+.tcard .mom{font-size:12px;margin-top:4px}
+.up{color:#0e7a4f}.down{color:#d54941}.flat{color:#8a8f99}
+.tcard .rl{font-size:11px;color:#8a8f99;margin-top:6px;line-height:1.5}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fstage{display:flex;align-items:center;gap:12px;margin-bottom:6px;background:#e8f3ff;
+border:1px solid #b8d4ff;border-radius:4px;padding:8px 12px;min-height:42px}
+.fstage .nm{width:110px;font-weight:600;flex:none}
+.fstage .cnt{width:70px;text-align:right;font-size:16px;font-weight:700;color:#0052d9;flex:none}
+.fstage .cv{width:86px;text-align:right;flex:none}
+.fstage .dw{width:132px;text-align:right;color:#646a73;flex:none;font-size:12px}
+.fstage .bar{flex:1;height:10px;background:#0052d9;border-radius:5px;opacity:.5;min-width:2px}
+.fstage .q{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #b8d4ff;
+color:#0052d9;font-size:12px;line-height:16px;text-align:center;flex:none;cursor:help}
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:flex;align-items:center;gap:10px;font-size:13px}
+.brow .bn{width:60px;color:#646a73;flex:none}
+.brow .bb{height:16px;background:#7b9ff5;border-radius:3px}
+.brow .bv{color:#1f2329;font-variant-numeric:tabular-nums}
+.drawer[hidden]{display:none}
+body.drawer-open .view .wrap{padding-right:620px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:600px;background:#fff;
+box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 18px;overflow:auto;z-index:30}
+.drawer h3{margin:0 0 4px;font-size:16px}
+.drawer .close{float:right;color:#8a8f99;cursor:pointer}
+.link{color:#0052d9;text-decoration:none;cursor:pointer}
+.view[hidden]{display:none}
+.state{background:#fff;border:1px dashed #d9dbe0;border-radius:6px;padding:40px 20px;text-align:center}
+.state .big{font-size:30px;margin-bottom:8px}
+.state .t{font-size:16px;font-weight:600;margin-bottom:6px}
+.modempty{padding:34px 16px;text-align:center;border:1px dashed #d9dbe0;border-radius:6px;color:#646a73}
+.ph{padding:40px;text-align:center;border:2px dashed #d9dbe0;border-radius:8px;color:#646a73}
+.banner{background:#fff1e9;border:1px solid #ed7b2f;color:#b2551f;border-radius:4px;
+padding:8px 12px;margin-bottom:12px;font-size:13px}
+
+</style></head>
+<body>
+<div class="top"><h1>会员 360（占位页）</h1><span class="tag">MEM-360 · /members/{id}</span></div>
+<div class="wrap"><div class="panel" data-placeholder="member360">
+<h3>该页由会员 360 系列工单实现，本原型仅提供跳转落点</h3>
+<div class="ph">会员 360 占位页<br><span class="hint">真实页面含企业档案、联系人、互动时间线、活动参与、对接记录与服务工单；本单（S1-PROTO-039）只负责从活跃分层下钻跳到这里。</span></div>
+<div class="hint" style="margin-top:12px">对接点：/members/:id（见 README）。本文件是独立可打开的单文件，断网双击即可。</div>
+</div><div class="panel"><h3>返回</h3><a class="link" href="index.html" data-jump="back_dash">← 返回会员与对接分页</a></div></div>
+<script>window.__DATA__ = {};</script>
+<script>
+
+</script>
+</body></html>
