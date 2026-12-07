@@ -252,5 +252,9 @@
   "I09",
   "I10",
   "I11"
+ ],
+ "sums_skip_prefix": [
+  "report/",
+  "docs/shots/"
  ]
 }
