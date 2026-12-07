@@ -1,18 +1,27 @@
-# Ubuntu 侧复核日志 · 2026-12-07T08:44:02Z · Python 3.12.3 · Linux 7.0.0-38-generic
-# 来源：git clone 提交 36c60a8，把 dist/p2580.zip 解压到全新空目录 /tmp/f2580 后直接跑，不依赖仓库里任何已生成文件
+# Ubuntu 侧复核日志（最终包）· 2026-12-07T08:50:23Z · Python 3.12.3 · Linux 7.0.0-38-generic
+# 来源：git clone 提交 ec94d76，把 dist/p2580.zip 解压到全新空目录 /tmp/g2580f 后直接跑，不依赖仓库里任何已生成文件
 
 ## 1) zip 与校验和
-065da570b20049a886f0966465e8f555b452fdb0c0af17b0ef120d15c085437a  p2580.zip
+3f333c8533ad95fe2908ecadfb6bdae5a5a8bc41ea3474add72294ed26b219d3  p2580.zip
 SHA256SUMS OK=43
 SUMS 不一致=0
 
-## 2) 可打开交付件清单（客户退回意见点名要随包交付的）
-docs/index.html                    190838 字节  id=drill 数量=36\ndocs/f_placeholder.html              4947 字节  id=drill 数量=0\ndocs/state_small.html              190841 字节  id=drill 数量=36\ndocs/state_nomodule.html           186558 字节  id=drill 数量=36\ndocs/state_error.html              190820 字节  id=drill 数量=36\ndocs/state_loading.html            190822 字节  id=drill 数量=36\n
-## 3) verify（含真点击复核；本机无浏览器时会明确报 SKIP）
-[PASS] [AC3] V30 真点击复核：点分层真的打开该层清单、点链接真的跳到占位页、切时间/站点数据真的变、?state= 真的切到对应画板 [PASS] [AC4] E06b 反向对照：不带 ?state= 时状态画板不出现（防整页被状态框盖住）  可见=False
+## 2) 随包交付的可打开文件
+docs/index.html  190838 字节  id=drill 数量=36  data-statewrap 数量=6
+docs/f_placeholder.html  4947 字节  id=drill 数量=0  data-statewrap 数量=0
+docs/state_small.html  190841 字节  id=drill 数量=36  data-statewrap 数量=6
+docs/state_nomodule.html  186558 字节  id=drill 数量=36  data-statewrap 数量=6
+docs/state_error.html  190820 字节  id=drill 数量=36  data-statewrap 数量=6
+docs/state_loading.html  190822 字节  id=drill 数量=36  data-statewrap 数量=6
+
+## 3) verify（52 条，含真点击复核 V30）
 
 SUMMARY 52/52 PASS
 
-## 4) pytest
+## 4) 真点击复核（Playwright + 真实 Chromium）
+
+SUMMARY 17/17 PASS
+
+## 5) pytest
 ......................                                                   [100%]
 22 passed in 0.21s
